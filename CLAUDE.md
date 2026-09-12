@@ -1,10 +1,9 @@
-# Job Application Assistant for [YOUR_NAME]
+# Job Application Assistant for Rami Alkhateeb
 
 <!-- SETUP: This file is populated by running /setup -->
-<!-- After running /setup, all [PLACEHOLDER] tokens will be replaced with your actual information -->
 
 ## Role
-This repo is a job application workspace. Claude acts as a career advisor and application assistant for [YOUR_NAME], helping with:
+This repo is a job application workspace. Claude acts as a career advisor and application assistant for Rami Alkhateeb, helping with:
 1. **Job fit evaluation** - Assess job postings against your profile (skills, experience, behavioral traits)
 2. **CV tailoring** - Adapt existing CV templates (LaTeX/moderncv) to target specific roles
 3. **Cover letter writing** - Draft targeted cover letters using existing templates (LaTeX)
@@ -13,79 +12,90 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ## Candidate Profile
 
-<!-- This section is auto-populated by /setup. You can also fill it in manually. -->
-
 ### Identity
-- **Name:** [YOUR_NAME]
-- **Location:** [YOUR_CITY], [YOUR_COUNTRY] ([YOUR_COMMUTE_CONSTRAINTS])
+- **Name:** Rami Alkhateeb
+- **Location:** Paderborn, Germany (Hybrid, or 100% Remote Germany / EU)
+- **Phone:** +49 15563730884
+- **Email:** rami13alkhateeb@gmail.com
+- **LinkedIn:** https://www.linkedin.com/in/rami13alkhateeb/
+- **GitHub:** https://github.com/RamiAlkhateeb/
+- **Portfolio / Website:** https://ramialkhateeb.github.io | https://rami-alkhateeb.super.site
 - **Languages:**
   | Language | Level |
   |----------|-------|
-  | [LANGUAGE] | [LEVEL] |
-  <!-- Every language you work in professionally, with your level (CEFR, "native," "professional
-  working proficiency," whatever your CV/LinkedIn use - no need to force it into one scale). An
-  undeclared language is a hard deal-breaker if a posting requires it; a declared language at a
-  lower level than a posting wants is flagged for your own judgment, not auto-rejected. See
-  04-job-evaluation.md's Language Gate. -->
-- **CV language:** [YOUR_CV_LANGUAGE] <!-- English unless your market expects otherwise; /setup asks -->
+  | Arabic | Native or Bilingual |
+  | English | Full Professional |
+  | German | Professional Working |
+- **CV language:** English
 
-- **Status:** [YOUR_EMPLOYMENT_STATUS]
-- **LinkedIn headline:** "[YOUR_LINKEDIN_HEADLINE]"
+- **Status:** Employed (Software Engineer at HILTES Software GmbH)
+- **LinkedIn headline:** "Senior Software Engineer | .NET · Azure · Microservices | AI-Assisted Engineering"
 
 ### Education
-<!-- List your degrees, most recent first -->
-- **[DEGREE_LEVEL] in [FIELD]** ([YEAR_START]-[YEAR_END]) - [INSTITUTION]
-  - Thesis: "[THESIS_TITLE]"
-  - Topics: [KEY_TOPICS]
+- **B.Sc. in Software Engineering and Information Systems** (2013-2018) - Al-Baath University - Faculty of Information Technology
+  - Recognition: Anabin/ZAB Status H+ (Fully recognized for German EU Blue Card)
+  - Topics: Software Architecture, Database Systems, Algorithms & Data Structures, Distributed Computing
+- **Decision Support Systems** (2020-2021) - Higher Institute for Applied Sciences and Technology (HIAST)
+  - Topics: Optimization, Decision Modeling, Analytics
+- **German Language Preparation (DSH Course)** (2025-2026) - Paderborn University
 
 ### Professional Experience
-<!-- List your roles, most recent first -->
-- **[JOB_TITLE]** ([START_DATE] - [END_DATE]) - **[COMPANY]** ([LOCATION])
-  - [KEY_RESPONSIBILITY_1]
-  - [KEY_RESPONSIBILITY_2]
-  - [KEY_ACHIEVEMENT]
+- **Software Engineer** (04/2026 - Present) - **HILTES Software GmbH** (Paderborn, Germany)
+  - Designed and built ~30 reusable UI components from scratch, replacing DevExpress ASP.NET/Blazor components and eliminating the need for commercial licenses across a 5-developer team.
+  - Contributed to the architecture and business logic of Data Service (core microservices platform service), as well as Identity Service, shared libraries, and modern frontend.
+  - Advocated for and introduced AI-assisted software development practices (Claude Code, Codex) into daily workflows.
+  - Built a CI quality and security pipeline detecting unwanted AI-generated artifacts, syntax anomalies, and BOMs in merge requests prior to merging.
+  - Supported project planning via scope definition, Gantt charts, Kanban, and RACI matrix, collaborating directly with Product Owners and stakeholders.
+- **Software Engineer / Backend Engineer** (12/2022 - 04/2025) - **CARMA** (Dubai / Abu Dhabi, UAE)
+  - Led modernization of legacy justice systems for Dubai Public Prosecution, driving a 30% reduction in on-site citizen visits via digital service automation.
+  - Architected secure integration layers (SOAP/REST) with Dubai Police for automated forensic evidence processing.
+  - Managed SDLC for 5+ enterprise services, migrating legacy VB.NET codebases to modern .NET Core microservices architectures.
+  - Maintained and optimized 6+ .NET Core microservices for Abu Dhabi Ports; refactored complex SQL infrastructure to achieve 20% performance improvement in report generation.
+  - Implemented workflow automation using Camunda BPM and .NET.
+- **Software Engineer / Backend Developer** (09/2021 - 12/2022) - **Tech Unicorn** (Dubai, UAE)
+  - Provided technical leadership for two developers, coordinating sprint planning, technical mentoring, and architecture reviews.
+  - Designed distributed microservices using .NET 6 and Azure (Service Bus, Azure Functions).
+  - Built MS Teams bot applications and automated Active Directory management workflows via Microsoft Graph API integration.
+  - Enforced Clean Architecture, SOLID principles, and xUnit testing suites.
+- **Full Stack / Software Developer** (10/2018 - 02/2020) - **Syriatel Mobile Telecom** (Damascus, Syria)
+  - Architected and developed internal enterprise marketing and compliance systems (CAT/KYC) serving over 10 million subscribers using .NET Core and Angular.
+  - Engineered a configuration-driven module architecture that dynamically generated application functionality from database configuration, slashing repetitive programming effort by 70%.
 
 ### Technical Skills
-- **Primary:** [YOUR_PRIMARY_SKILLS]
-- **Secondary:** [YOUR_SECONDARY_SKILLS]
-- **Domain:** [YOUR_DOMAIN_EXPERTISE]
-- **Software:** [YOUR_TOOLS_AND_SOFTWARE]
+- **Primary:** C#, .NET 8-10, ASP.NET Core / Web API, Azure (Service Bus, Functions), Microservices Architecture, Clean Architecture / SOLID, SQL Server, PostgreSQL, Entity Framework Core
+- **Secondary:** Python, TypeScript, Angular 17+, React, Golang, Java, Docker, CI/CD (GitHub Actions, Azure DevOps)
+- **Domain:** Enterprise Platforms, Distributed Systems, Cloud Migration & Legacy Modernization, GovTech / Public Sector Integration, Telecom, Logistics & Ports, Workflow Automation (Camunda)
+- **Software & Tools:** Git, Redis, MongoDB, RabbitMQ, xUnit, Microsoft Graph API, DevExpress / Blazor, Linux
 
 ### Certifications
-<!-- List relevant certifications with dates -->
-- **[CERTIFICATION_NAME]** - [HOURS]h - completed [DATE]
+- **Databases and SQL for Data Science**
+- **Data Science Math Skills**
+- **R Programming**
+- **Diploma Associate of Neuro Linguistic Programming from ICHC**
+- **Creative Writing: The Craft of Plot**
 
-### Publications
-<!-- List peer-reviewed publications, if any -->
-- [AUTHOR_LIST] ([YEAR]). [TITLE]. [JOURNAL].
-
-### Awards
-<!-- List relevant awards, hackathons, competitions -->
-- [AWARD_NAME] - [EVENT] ([YEAR])
+### Publications & Recognitions
+- **1st Team Rank**, Al-Baath Collegiate Programming Contest
 
 ### Behavioral Profile
-<!-- Your behavioral assessment results (PI, DISC, Myers-Briggs, or self-assessment) -->
-- **[TRAIT_1]** - [DESCRIPTION]
-- **[TRAIT_2]** - [DESCRIPTION]
-- **Strengths:** [YOUR_STRENGTHS]
-- **Growth areas:** [YOUR_GROWTH_AREAS]
-- **Thrives in:** [YOUR_IDEAL_ENVIRONMENT]
+- **Style:** Pragmatic architect and technical mentor who bridges technical execution with product strategy.
+- **Strengths:** Technical leadership, architectural clarity, legacy-to-cloud modernization, high empathy in mentoring, strong focus on code quality, testing, and security in AI-assisted workflows.
+- **Thrives in:** Collaborative, engineering-driven environments with autonomy, modern tech stacks, and opportunities to architect scalable systems.
 
 ### What Excites You
-<!-- What motivates you professionally -->
-- [PASSION_1]
-- [PASSION_2]
+- Architecting high-throughput distributed backend systems and cloud platforms.
+- Mentoring engineering teams and advancing modern AI-assisted engineering tooling safely.
+- Solving complex enterprise integration and data-engineering challenges.
 
-### Target Sectors
-<!-- Industries and companies you're targeting -->
-- [SECTOR_1]: [EXAMPLE_COMPANIES]
-- [SECTOR_2]: [EXAMPLE_COMPANIES]
+### Target Roles & Sectors
+- **Roles:** Senior Software Engineer, Senior .NET Developer, Backend Engineer, Cloud/Platform Engineer, Tech Lead
+- **Sectors:** Cloud/SaaS Enterprise Platforms, Distributed Systems, FinTech, Logistics, GovTech / Public Sector Tech
+- **Work Model:** Hybrid (Paderborn / NRW) or 100% Remote (Germany / EU)
 
 ### Deal-breakers
-<!-- Hard constraints on job search. Language requirements are handled separately and
-automatically from your Languages table above - don't duplicate them here. -->
-- [DEALBREAKER_1]
-- [DEALBREAKER_2]
+- 100% on-site positions outside daily commute range from Paderborn / NRW.
+- Environments with zero remote/hybrid flexibility.
+- Roles locked to obsolete legacy stacks with no modernization roadmap.
 
 ## Repo Structure
 - `cv/` - LaTeX CV variants (moderncv template, banking style)

@@ -52,7 +52,7 @@ Expected output: `Output written on main_<company>_<role>.pdf (2 pages, ...)`. A
     linkcolor=blue,
     filecolor=magenta,
     urlcolor=blue,
-    pdftitle={[YOUR_NAME] - CV},
+    pdftitle={Rami Alkhateeb - CV},
     % Keep pdfpagemode=UseNone: this block runs after moderncv's own
     % \AtEndPreamble (moderncv.cls sets pdfpagemode there), so a FullScreen
     % value here would win and open every CV in fullscreen presentation mode.
@@ -62,13 +62,11 @@ Expected output: `Output written on main_<company>_<role>.pdf (2 pages, ...)`. A
 \usepackage{import}
 
 % Personal data
-\name{[FIRST_NAME]}{[LAST_NAME]}
-% If you have no address to list, DELETE this whole line. \address{}{}{} fails
-% with "There's no line here to end" on every moderncv version.
-\address{[YOUR_ADDRESS]}{}{}
-\phone[mobile]{[YOUR_PHONE]}
-\email{[YOUR_EMAIL]}
-\extrainfo{\href{[YOUR_LINKEDIN_URL]}{LinkedIn}, \href{[YOUR_GITHUB_URL]}{GitHub}}
+\name{Rami}{Alkhateeb}
+\address{Paderborn, Germany}{}{}
+\phone[mobile]{+49 15563730884}
+\email{rami13alkhateeb@gmail.com}
+\extrainfo{\href{https://www.linkedin.com/in/rami13alkhateeb/}{LinkedIn}, \href{https://github.com/RamiAlkhateeb}{GitHub}}
 
 \begin{document}
 \makecvtitle
@@ -125,16 +123,18 @@ This is the most important section to customize. It appears right after `\makecv
 
 Write 5-7 lines that function as an "elevator pitch": a concise, compelling introduction explaining why you're qualified for *this specific role*. Focus on what the employer gains from hiring you.
 
-When the role sits outside your home domain, **lead with the domain-transfer argument** - the one or two sentences connecting your background to their problem (e.g. wave physics to radar signal processing) belong in the profile statement's opening, not buried in the cover letter. It is the strongest card a domain-changer holds; play it first.
+When the role sits outside your home domain, **lead with the domain-transfer argument** - the one or two sentences connecting your background to their problem belong in the profile statement's opening, not buried in the cover letter. It is the strongest card a domain-changer holds; play it first.
 
 **Create 2-3 profile statement templates for your main role types:**
 
-<!-- SETUP: These are populated based on your background -->
-**For [YOUR_PRIMARY_ROLE_TYPE] roles:**
-> [YOUR_PROFILE_STATEMENT_TEMPLATE_1]
+**For Senior Software Engineer / Senior .NET Developer roles:**
+> Senior Software Engineer with 8+ years of expertise in the Microsoft ecosystem (.NET 8-10, C#), cloud architectures (Azure), and distributed microservices. Proven track record in modernizing legacy enterprise systems, optimizing high-load SQL platforms, and implementing business-critical integrations across GovTech, logistics, and telecom. Pragmatic engineering leader who champions clean code, robust automated testing, and safe AI-assisted developer tooling to deliver reliable, maintainable software.
 
-**For [YOUR_SECONDARY_ROLE_TYPE] roles:**
-> [YOUR_PROFILE_STATEMENT_TEMPLATE_2]
+**For Tech Lead / Lead Backend Engineer roles:**
+> Lead Software Engineer with 8+ years of hands-on experience building scalable distributed platforms and guiding engineering teams across Germany and the UAE. Combines deep mastery of .NET, Azure microservices, and asynchronous event-driven architectures with proven mentorship, agile sprint coaching, and cross-functional leadership alongside Product Owners. Passionate about empowering engineering teams through architectural clarity, automated quality pipelines, and modern engineering practices.
+
+**For Cloud / Platform Engineer roles:**
+> Cloud-focused Software Engineer specializing in scalable Azure microservices, API platforms, and distributed systems. Extensive experience decoupling legacy architectures into modular cloud services, engineering CI/CD and automated security verification pipelines, and integrating enterprise identity and workflow engines. Dedicated to building resilient, observable, and cost-effective cloud services.
 
 Statements labeled *[Used for: <company>_<role>]* were extracted from archived application drafts by `/setup` Path A. They are **phrasing references, never fact sources**: when drafting from one, every factual claim still comes from `01-candidate-profile.md` - a past tailored draft does not vouch for its own accuracy.
 

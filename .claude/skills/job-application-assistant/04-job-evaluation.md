@@ -60,9 +60,9 @@ How well do the required/preferred skills align with the candidate's capabilitie
 | 40-59 | Partial match, significant upskilling needed |
 | 0-39 | Fundamental mismatch |
 
-**Strong match areas:** [YOUR_PRIMARY_SKILLS]
-**Moderate match areas:** [YOUR_SECONDARY_SKILLS]
-**Weak match areas:** [SKILLS_YOU_LACK]
+**Strong match areas:** C#, .NET 8-10, ASP.NET Core, Azure (Functions, Service Bus), Microservices Architecture, Clean Architecture, SOLID, SQL Server, PostgreSQL, REST/SOAP APIs, Unit Testing (xUnit), CI/CD pipelines
+**Moderate match areas:** Python, TypeScript, Angular 17+, React, Golang, Java, Docker, Kubernetes, Camunda BPM, Redis, MongoDB, RabbitMQ
+**Weak match areas:** C++ low-level systems programming, Mobile native development (iOS Swift / Android Kotlin), Embedded systems, Salesforce/SAP proprietary ABAP
 
 ### 2. Experience Match (0-100)
 Does work history align with what they're looking for? Match on the function and nature of the work performed, not the literal job title - a "Data Consultant" and a "Data Scientist" role can be functionally identical.
@@ -74,9 +74,9 @@ Does work history align with what they're looking for? Match on the function and
 | 40-59 | Adjacent experience, would need to make the case |
 | 0-39 | Unrelated experience |
 
-**Strong:** [YOUR_DIRECT_EXPERIENCE_DOMAINS]
-**Moderate:** [YOUR_ADJACENT_EXPERIENCE]
-**Entry-level:** [ROLES_WITH_LIMITED_EXPERIENCE]
+**Strong:** Senior Backend Engineering, .NET/C# Distributed Microservices, Cloud Architecture (Azure), Legacy Modernization (VB.NET to .NET Core), High-Scale Enterprise & Public Sector Systems, Technical Mentorship
+**Moderate:** Full Stack Web Development (Angular/React frontends backed by .NET microservices), Workflow Orchestration (Camunda), Platform Engineering / CI/CD automation
+**Entry-level:** Machine Learning Engineering in production, Infrastructure/Site Reliability Engineering (SRE) as a dedicated full-time role
 
 ### 3. Behavioral/Culture Fit (0-100)
 Does the role and company culture match the behavioral profile?
@@ -91,10 +91,11 @@ Does the role and company culture match the behavioral profile?
 **Red flags to research:** Department disorganization, work dominated by maintenance over development, poor chemistry with leadership, culture mismatches. Check reviews, media coverage, LinkedIn connections, and network contacts for insider perspective.
 
 ### 4. Location & Logistics (Pass/Fail + Notes)
-- Within commute range: PASS
-- Remote with occasional office: PASS
-- Requires relocation: FAIL (deal-breaker)
-- Frequent international travel: FLAG (discuss with user)
+- Within commute range (Paderborn, Bielefeld, OWL / NRW region): PASS
+- 100% Remote (Germany or EU): PASS
+- Hybrid with 1-2 days/week in Paderborn area: PASS
+- Requires relocation or daily on-site commute > 1h: FAIL (deal-breaker)
+- Frequent international travel (>20%): FLAG (discuss with user)
 
 ### 5. Career Alignment & Motivation (0-100)
 Does this role advance career goals and contain tasks that energize?
@@ -107,19 +108,19 @@ Does this role advance career goals and contain tasks that energize?
 | 0-39 | Dead end or backwards step |
 
 **Career goals:**
-- [YOUR_CAREER_GOAL_1]
-- [YOUR_CAREER_GOAL_2]
-- [YOUR_CAREER_GOAL_3]
+- Transition toward Tech Lead / Lead Software Engineer roles overseeing architecture, mentoring, and technical standards.
+- Deepen expertise in high-throughput cloud platforms, event-driven architectures, and modern AI-assisted engineering practices.
+- Work on impactful, scalable products within forward-looking engineering teams.
 
 **Motivation filter:** Evaluate not just whether you *can* do the tasks, but whether the tasks will *energize* you. Consider:
-- Tasks that energize: [YOUR_ENERGIZING_TASKS]
-- Tasks that drain: [YOUR_DRAINING_TASKS]
-- Non-task factors: leadership style, department culture, company values, degree of autonomy
+- Tasks that energize: Designing scalable services, refactoring legacy architecture into clean microservices, building reusable developer tools/components, mentoring developers, driving AI tooling adoption safely.
+- Tasks that drain: Pure manual maintenance without authorization to refactor, heavy administrative bureaucracy without engineering ownership, unautomated release processes.
+- Non-task factors: Autonomy, engineering excellence, supportive leadership, commitment to automated testing and clean code.
 
 **Life situation alignment:** Consider personal constraints:
-- **Security**: [YOUR_FINANCIAL_SITUATION_CONTEXT]
-- **Flexibility**: [YOUR_SCHEDULE_CONSTRAINTS]
-- **Professional development**: [YOUR_GROWTH_PRIORITIES]
+- **Security**: Permanent contract (Unbefristet) in Germany / EU; stable, established employer or well-funded scale-up.
+- **Flexibility**: Hybrid work in Paderborn area or 100% Remote Germany/EU.
+- **Professional development**: Opportunities to take architectural ownership, lead technical initiatives, and expand leadership scope.
 
 ### 6. Salary Benchmark (Optional)
 

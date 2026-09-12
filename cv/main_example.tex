@@ -1,21 +1,14 @@
-%% Example CV - [YOUR_NAME]
+%% Example CV - Rami Alkhateeb
 %% Comprehensive overview of all competencies, experience, and achievements.
 %% Use as a master reference when tailoring role-specific CVs.
 %%
-%% SETUP: Run /setup to populate this with your actual information.
 %% Compile with: lualatex main_example.tex
-%% (pdflatex often fails on modern MiKTeX with fontawesome5 font-expansion errors.)
 
 \documentclass[11pt,a4paper,sans]{moderncv}
 \moderncvstyle{banking}
 \moderncvcolor{blue}
 
 % Force the name and section headings to render in moderncv blue (color1).
-% Default banking leaves them black: moderncvstylebanking.sty's \colorlet
-% copies (not aliases) the pre-scheme accent colour, so the name colours are
-% frozen before \moderncvcolor runs. Re-let them after. \namefont is the hook
-% every name-style macro routes through, so this also works on moderncv 2.3.1
-% (Debian/Ubuntu apt), which has no \firstnamestyle/\lastnamestyle at all.
 \renewcommand*{\namefont}{\fontsize{34}{36}\bfseries\upshape}
 \colorlet{firstnamecolor}{color1}
 \colorlet{lastnamecolor}{color1}
@@ -23,33 +16,23 @@
 \renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
 
 \usepackage[utf8]{inputenc}
-% moderncv loads hyperref itself in an \AtEndPreamble hook, so \hypersetup
-% must go in an \AtEndPreamble of our own: on moderncv < 2.4 a top-level
-% \usepackage{hyperref} clashes with the class's own
-% \RequirePackage[unicode]{hyperref}. From 2.4.0 the class passes its options
-% through \PassOptionsToPackage instead, which is what removes that clash.
 \AtEndPreamble{\hypersetup{
     colorlinks=true,
     linkcolor=blue,
     filecolor=magenta,
     urlcolor=blue,
-    pdftitle={[YOUR_NAME] - CV},
-    % Keep pdfpagemode=UseNone: this block runs after moderncv's own
-    % \AtEndPreamble (moderncv.cls sets pdfpagemode there), so a FullScreen
-    % value here would win and open every CV in fullscreen presentation mode.
+    pdftitle={Rami Alkhateeb - CV},
     pdfpagemode=UseNone,
 }}
 \usepackage[scale=0.80]{geometry}
 \usepackage{import}
 
-% personal data
-\name{[First]}{[Last]}
-% If you have no address to list, DELETE this whole line. \address{}{}{} fails
-% with "There's no line here to end" on every moderncv version.
-\address{[Your Address, City, Country]}{}{}
-\phone[mobile]{[+XX XXXXXXXXXX]}
-\email{[your.email@example.com]}
-\extrainfo{\href{[https://linkedin.com/in/your-profile]}{LinkedIn}, \href{[https://github.com/your-username]}{GitHub}}
+% Personal data
+\name{Rami}{Alkhateeb}
+\address{Paderborn, Germany}{}{}
+\phone[mobile]{+49 15563730884}
+\email{rami13alkhateeb@gmail.com}
+\extrainfo{\href{https://www.linkedin.com/in/rami13alkhateeb/}{LinkedIn}, \href{https://github.com/RamiAlkhateeb}{GitHub}, \href{https://ramialkhateeb.github.io}{Portfolio}}
 
 \begin{document}
 
@@ -60,7 +43,7 @@
 % ============================================================
 
 \vspace{6pt}
-\small{[Write a 3-5 line profile statement tailored to the role you're applying for. Focus on what makes you uniquely qualified. Example: "Data scientist with a PhD in [field] and X years of industry experience. Combines deep domain expertise in [domain] with strong applied machine learning and Python development skills. Experienced in developing end-to-end ML pipelines, from data ingestion to stakeholder-facing dashboards."]}
+\small{Senior Software Engineer with 8+ years of experience building and modernizing scalable enterprise systems across Germany and the UAE. Specialized in C\#/.NET (8--10), Azure cloud architectures, and distributed microservices. Proven track record in decoupling legacy platforms, engineering high-load API integrations, and mentoring development teams. Pragmatic problem-solver who combines hands-on engineering excellence with structured agile planning and human-in-the-loop AI-assisted workflows.}
 
 % ============================================================
 %     CORE COMPETENCIES
@@ -69,17 +52,11 @@
 \section{Core Competencies}
 \vspace{1pt}
 \begin{itemize}
-
-\item \textbf{[Skill Category 1]}: [Specific skills, frameworks, tools. Be concrete.]
-
-\item \textbf{[Skill Category 2]}: [Specific skills, frameworks, tools.]
-
-\item \textbf{[Skill Category 3]}: [Specific skills, frameworks, tools.]
-
-\item \textbf{[Skill Category 4]}: [Domain expertise, methods, approaches.]
-
-\item \textbf{[Skill Category 5]}: [Tools, platforms, software.]
-
+\item \textbf{Backend \& Languages}: C\#, .NET 8--10, ASP.NET Core Web API, Entity Framework Core, LINQ, Python, TypeScript, SQL
+\item \textbf{Cloud \& Microservices}: Microsoft Azure (Service Bus, Azure Functions, App Services), Docker, RabbitMQ, Redis, Microservices Architecture
+\item \textbf{Architecture \& Quality}: Clean Architecture, Domain-Driven Design (DDD), SOLID, Design Patterns, Unit Testing (xUnit), CI/CD (GitHub Actions, Azure DevOps)
+\item \textbf{Integration \& Enterprise Platforms}: RESTful APIs, SOAP Interfaces, Camunda BPM, Identity \& Access Management, Microsoft Graph API
+\item \textbf{Frontend \& UI Systems}: Angular 17+, React, Custom Component Architecture, DevExpress / Blazor
 \end{itemize}
 
 % ============================================================
@@ -90,32 +67,46 @@
 \vspace{3pt}
 \begin{itemize}
 
-% --- Most Recent Role ---
-\item{\cventry{[YYYY-Present]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
+% --- HILTES Software GmbH ---
+\item{\cventry{Apr 2026 - Present}{Software Engineer}{HILTES Software GmbH}{Paderborn, Germany}{}{\vspace{1pt}
 \begin{itemize}
-    \item {[Achievement or responsibility 1 - be specific, use numbers where possible]}
-    \item {[Achievement or responsibility 2]}
-    \item {[Achievement or responsibility 3]}
-    \item {[Achievement or responsibility 4]}
+    \item {Designed and built $\sim$30 reusable UI components from scratch, replacing DevExpress ASP.NET/Blazor libraries and eliminating commercial license costs across a 5-developer team.}
+    \item {Contributed to the architecture and business logic of Data Service (the platform's core microservice), Identity Service, shared libraries, and modern web frontend.}
+    \item {Advocated for and introduced AI-assisted software development practices (Claude Code, Codex) into daily engineering workflows.}
+    \item {Engineered a CI quality/security pipeline in merge requests to detect unwanted AI-generated artifacts, BOMs, and code syntax anomalies before codebase integration.}
+    \item {Supported project planning via scope definition, Gantt charts, Kanban, and RACI matrix, collaborating directly with Product Owners and stakeholders.}
 \end{itemize}}}
 
 \vspace{3pt}
 
-% --- Previous Role ---
-\item{\cventry{[YYYY-YYYY]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
+% --- CARMA ---
+\item{\cventry{Dec 2022 - Apr 2025}{Software Engineer / Backend Engineer}{CARMA}{Dubai \& Abu Dhabi, UAE}{}{\vspace{1pt}
 \begin{itemize}
-    \item {[Achievement or responsibility 1]}
-    \item {[Achievement or responsibility 2]}
-    \item {[Achievement or responsibility 3]}
+    \item {Led the modernization of legacy justice systems for Dubai Public Prosecution, resulting in a 30\% reduction in on-site citizen visits via digital service automation.}
+    \item {Architected a secure, business-critical SOAP integration layer with the Dubai Police for automated forensic evidence processing.}
+    \item {Managed the SDLC for 5+ enterprise services, migrating legacy VB.NET codebases to modern .NET Core microservices architectures.}
+    \item {Maintained and optimized 6+ .NET Core microservices for Abu Dhabi Ports; refactored complex SQL infrastructure to achieve a 20\% performance boost in report generation.}
+    \item {Streamlined business workflows by implementing automated orchestration using Camunda BPM and .NET.}
 \end{itemize}}}
 
 \vspace{3pt}
 
-% --- Earlier Role ---
-\item{\cventry{[YYYY-YYYY]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
+% --- Tech Unicorn ---
+\item{\cventry{Sep 2021 - Dec 2022}{Software Engineer / Backend Developer}{Tech Unicorn}{Dubai, UAE}{}{\vspace{1pt}
 \begin{itemize}
-    \item {[Achievement or responsibility 1]}
-    \item {[Achievement or responsibility 2]}
+    \item {Provided technical leadership and mentoring for two developers, coordinating sprint planning, technical reviews, and code quality.}
+    \item {Architected services within a distributed microservices landscape using .NET 6 and Azure (Service Bus, Azure Functions).}
+    \item {Developed MS Teams bot applications and automated Active Directory management workflows via Microsoft Graph API integration.}
+    \item {Enforced Clean Code principles, SOLID architecture patterns, and automated testing suites in an agile Scrum environment.}
+\end{itemize}}}
+
+\vspace{3pt}
+
+% --- Syriatel Mobile Telecom ---
+\item{\cventry{Oct 2018 - Feb 2020}{Full Stack / Software Developer}{Syriatel Mobile Telecom}{Damascus, Syria}{}{\vspace{1pt}
+\begin{itemize}
+    \item {Developed enterprise platforms (CAT, KYC, prize management) for a major telecom operator serving over 10 million subscribers using .NET Core and Angular.}
+    \item {Engineered a configuration-driven module architecture that dynamically generated application functionality from database configurations, reducing new module development effort by 70\%.}
 \end{itemize}}}
 
 \end{itemize}
@@ -128,14 +119,20 @@
 \vspace{1pt}
 \begin{itemize}
 
-\item{\cventry{[YYYY-YYYY]}{[Degree] in [Field]}{[Institution]}{[City, Country]}{}{\vspace{1pt}
-Thesis: ``[Thesis Title].'' [Brief description of research focus.]
+\item{\cventry{2013-2018}{B.Sc. Software Engineering and Information Systems}{Al-Baath University}{Faculty of Information Technology}{}{\vspace{1pt}
+Status: Anabin/ZAB H+ (Fully recognized for German EU Blue Card). Core focus: Software Architecture, Database Systems, Distributed Systems, Algorithms \& Data Structures.
 }}
 
 \vspace{3pt}
 
-\item{\cventry{[YYYY-YYYY]}{[Degree] in [Field]}{[Institution]}{[City, Country]}{}{\vspace{1pt}
-[Brief description or key topics.]
+\item{\cventry{2020-2021}{Postgraduate Studies: Decision Support Systems}{Higher Institute for Applied Sciences and Technology}{Damascus}{}{\vspace{1pt}
+Focus: Decision Modeling, Operations Research, and Analytics.
+}}
+
+\vspace{3pt}
+
+\item{\cventry{2025-2026}{German Language Preparation (DSH Course)}{Paderborn University}{Paderborn, Germany}{}{\vspace{1pt}
+Academic and professional German proficiency.
 }}
 
 \end{itemize}
@@ -147,27 +144,17 @@ Thesis: ``[Thesis Title].'' [Brief description of research focus.]
 \section{Languages}
 \vspace{1pt}
 \begin{itemize}
-\item {[Language 1] (native), [Language 2] (fluent), [Language 3] (intermediate).}
+\item {Arabic (Native), English (Full Professional), German (Professional Working).}
 \end{itemize}
 
 % ============================================================
-%     PUBLICATIONS (optional)
-% ============================================================
-
-\section{Publications}
-\vspace{1pt}
-\begin{itemize}
-\item {[Author(s)] ([Year]). [Title]. [Journal/Conference]. \href{[DOI_URL]}{DOI link}}
-\end{itemize}
-
-% ============================================================
-%     HONORS AND AWARDS (optional)
+%     HONORS AND AWARDS
 % ============================================================
 
 \section{Honors and Awards}
 \vspace{1pt}
 \begin{itemize}
-\item{\textbf{[Award Name]} -- [Event/Organization] ([Year]).}
+\item{\textbf{1st Team Rank} -- Al-Baath Collegiate Programming Contest.}
 \end{itemize}
 
 % ============================================================
