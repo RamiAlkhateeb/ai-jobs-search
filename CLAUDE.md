@@ -14,7 +14,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ### Identity
 - **Name:** Rami Alkhateeb
-- **Location:** Paderborn, Germany (Hybrid, or 100% Remote Germany / EU)
+- **Location:** Paderborn, Germany (100% Remote Germany / EU preferred, Hybrid Paderborn / NRW acceptable)
 - **Phone:** +49 15563730884
 - **Email:** rami13alkhateeb@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/rami13alkhateeb/
@@ -40,30 +40,28 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 - **German Language Preparation (DSH Course)** (2025-2026) - Paderborn University
 
 ### Professional Experience
-- **Software Engineer** (04/2026 - Present) - **HILTES Software GmbH** (Paderborn, Germany)
+- **Senior Software Engineer** (04/2026 - Present) - **HILTES Software GmbH** (Leer, Deutschland)
   - Designed and built ~30 reusable UI components from scratch, replacing DevExpress ASP.NET/Blazor components and eliminating the need for commercial licenses across a 5-developer team.
-  - Contributed to the architecture and business logic of Data Service (core microservices platform service), as well as Identity Service, shared libraries, and modern frontend.
+  - Contributed to the architecture and business logic of MasterDataService (core microservices platform service), as well as Identity Service, shared libraries, and modern frontend.
   - Advocated for and introduced AI-assisted software development practices (Claude Code, Codex) into daily workflows.
   - Built a CI quality and security pipeline detecting unwanted AI-generated artifacts, syntax anomalies, and BOMs in merge requests prior to merging.
   - Supported project planning via scope definition, Gantt charts, Kanban, and RACI matrix, collaborating directly with Product Owners and stakeholders.
-- **Software Engineer / Backend Engineer** (12/2022 - 04/2025) - **CARMA** (Dubai / Abu Dhabi, UAE)
-  - Led modernization of legacy justice systems for Dubai Public Prosecution, driving a 30% reduction in on-site citizen visits via digital service automation.
-  - Architected secure integration layers (SOAP/REST) with Dubai Police for automated forensic evidence processing.
-  - Managed SDLC for 5+ enterprise services, migrating legacy VB.NET codebases to modern .NET Core microservices architectures.
-  - Maintained and optimized 6+ .NET Core microservices for Abu Dhabi Ports; refactored complex SQL infrastructure to achieve 20% performance improvement in report generation.
-  - Implemented workflow automation using Camunda BPM and .NET.
-- **Software Engineer / Backend Developer** (09/2021 - 12/2022) - **Tech Unicorn** (Dubai, UAE)
-  - Provided technical leadership for two developers, coordinating sprint planning, technical mentoring, and architecture reviews.
-  - Designed distributed microservices using .NET 6 and Azure (Service Bus, Azure Functions).
-  - Built MS Teams bot applications and automated Active Directory management workflows via Microsoft Graph API integration.
-  - Enforced Clean Architecture, SOLID principles, and xUnit testing suites.
-- **Full Stack / Software Developer** (10/2018 - 02/2020) - **Syriatel Mobile Telecom** (Damascus, Syria)
-  - Architected and developed internal enterprise marketing and compliance systems (CAT/KYC) serving over 10 million subscribers using .NET Core and Angular.
-  - Engineered a configuration-driven module architecture that dynamically generated application functionality from database configuration, slashing repetitive programming effort by 70%.
+- **Software Engineer** (12/2022 - 04/2025) - **CARMA** (Dubai / Abu Dhabi, UAE)
+  - Drove feature development by translating stakeholder requirements into technical specifications.
+  - Successfully migrated 6+ legacy services (VB.NET) into a modern microservices landscape.
+  - Implemented a business-critical SOAP interface for secure communication with the Dubai Police.
+  - Ensured high code quality through unit testing (xUnit) and SOLID principles.
+- **Software Developer** (09/2021 - 12/2022) - **Tech Unicorn** (Dubai, UAE)
+  - Led a team of two developers, coordinating sprints and providing technical coaching.
+  - Designed services within a microservices architecture using .NET 6 and Azure (Service Bus, Functions).
+  - Built CI/CD pipelines and integrated Microsoft Graph API for Active Directory management.
+- **Software Developer** (10/2018 - 12/2019) - **Syriatel Mobile Telecom** (Damascus, Syria)
+  - Architected internal marketing systems (CAT/KYC) for over 10 million users using .NET Core and Angular.
+  - Developed a dynamic module that reduced programming effort for new modules by 70%.
 
 ### Technical Skills
 - **Primary:** C#, .NET 8-10, ASP.NET Core / Web API, Azure (Service Bus, Functions), Microservices Architecture, Clean Architecture / SOLID, SQL Server, PostgreSQL, Entity Framework Core
-- **Secondary:** Python, TypeScript, Angular 17+, React, Golang, Java, Docker, CI/CD (GitHub Actions, Azure DevOps)
+- **Secondary:** Python, TypeScript, Angular 17+, React, Docker, CI/CD (GitHub Actions, Azure DevOps)
 - **Domain:** Enterprise Platforms, Distributed Systems, Cloud Migration & Legacy Modernization, GovTech / Public Sector Integration, Telecom, Logistics & Ports, Workflow Automation (Camunda)
 - **Software & Tools:** Git, Redis, MongoDB, RabbitMQ, xUnit, Microsoft Graph API, DevExpress / Blazor, Linux
 
@@ -90,7 +88,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 ### Target Roles & Sectors
 - **Roles:** Senior Software Engineer, Senior .NET Developer, Backend Engineer, Cloud/Platform Engineer, Tech Lead
 - **Sectors:** Cloud/SaaS Enterprise Platforms, Distributed Systems, FinTech, Logistics, GovTech / Public Sector Tech
-- **Work Model:** Hybrid (Paderborn / NRW) or 100% Remote (Germany / EU)
+- **Work Model:** 100% Remote (Germany / EU) preferred; Hybrid (Paderborn / NRW) acceptable
 
 ### Deal-breakers
 - 100% on-site positions outside daily commute range from Paderborn / NRW.

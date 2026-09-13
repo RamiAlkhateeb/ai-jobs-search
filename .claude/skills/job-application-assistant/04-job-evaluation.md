@@ -91,9 +91,9 @@ Does the role and company culture match the behavioral profile?
 **Red flags to research:** Department disorganization, work dominated by maintenance over development, poor chemistry with leadership, culture mismatches. Check reviews, media coverage, LinkedIn connections, and network contacts for insider perspective.
 
 ### 4. Location & Logistics (Pass/Fail + Notes)
-- Within commute range (Paderborn, Bielefeld, OWL / NRW region): PASS
-- 100% Remote (Germany or EU): PASS
-- Hybrid with 1-2 days/week in Paderborn area: PASS
+- 100% Remote (Germany or EU): PASS (preferred)
+- Within commute range (Paderborn, Bielefeld, OWL / NRW region): PASS (acceptable, secondary preference)
+- Hybrid with 1-2 days/week in Paderborn area: PASS (acceptable, secondary preference)
 - Requires relocation or daily on-site commute > 1h: FAIL (deal-breaker)
 - Frequent international travel (>20%): FLAG (discuss with user)
 
@@ -119,7 +119,7 @@ Does this role advance career goals and contain tasks that energize?
 
 **Life situation alignment:** Consider personal constraints:
 - **Security**: Permanent contract (Unbefristet) in Germany / EU; stable, established employer or well-funded scale-up.
-- **Flexibility**: Hybrid work in Paderborn area or 100% Remote Germany/EU.
+- **Flexibility**: 100% Remote Germany/EU preferred; Hybrid work in Paderborn area also acceptable.
 - **Professional development**: Opportunities to take architectural ownership, lead technical initiatives, and expand leadership scope.
 
 ### 6. Salary Benchmark (Optional)

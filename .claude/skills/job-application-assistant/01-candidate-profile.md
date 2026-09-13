@@ -13,7 +13,7 @@ framework_version: 1.1.1
 - **GitHub:** https://github.com/RamiAlkhateeb/
 - **Portfolio:** https://ramialkhateeb.github.io | https://rami-alkhateeb.super.site
 - **Status:** Employed (Software Engineer at HILTES Software GmbH)
-- **Constraints:** Hybrid (Paderborn / NRW) or 100% Remote (Germany / EU)
+- **Constraints:** 100% Remote (Germany / EU) preferred; Hybrid (Paderborn / NRW) acceptable
 
 ### Languages
 
@@ -33,35 +33,31 @@ framework_version: 1.1.1
 
 ## Professional Experience
 
-### Software Engineer - HILTES Software GmbH (04/2026 - Present)
-Paderborn, Germany
+### Senior Software Engineer - HILTES Software GmbH (04/2026 - Present)
+Leer, Deutschland
 - Designed and built ~30 reusable UI components from scratch, replacing DevExpress ASP.NET/Blazor components and eliminating commercial license dependencies across a 5-developer team.
-- Contributed to the architecture and business logic of Data Service (core platform service), Identity Service, shared components, and modern frontend in a distributed microservices platform.
+- Contributed to the architecture and business logic of MasterDataService (core platform service), Identity Service, shared components, and modern frontend in a distributed microservices platform.
 - Advocated for and introduced AI-assisted software development practices (Claude Code, Codex).
 - Engineered a CI quality/security pipeline in merge requests to intercept unwanted AI-generated artifacts, BOMs, and code syntax anomalies before codebase entry.
 - Supported project planning via scope definition, Gantt charts, Kanban, and RACI matrix, collaborating closely with Product Owners and business stakeholders.
 
-### Software Engineer / Backend Engineer - CARMA (12/2022 - 04/2025)
+### Software Engineer - CARMA (12/2022 - 04/2025)
 Dubai & Abu Dhabi, United Arab Emirates
-- Led the modernization of legacy justice systems for Dubai Public Prosecution, achieving a 30% reduction in on-site appointments through digital service automation.
-- Architected a secure, business-critical SOAP integration layer with Dubai Police for automated forensic evidence processing.
-- Managed the SDLC for 5+ enterprise services, migrating legacy VB.NET codebases to modern .NET Core microservices architectures.
-- Maintained and optimized 6+ .NET Core microservices for Abu Dhabi Ports; refactored SQL infrastructure achieving a 20% performance boost in report generation and data extraction.
-- Streamlined business processes by implementing workflow automation using Camunda BPM and .NET.
-- Enforced high code quality through unit testing (xUnit), SOLID principles, and automated CI pipelines.
+- Drove feature development by translating stakeholder requirements into technical specifications.
+- Successfully migrated 6+ legacy services (VB.NET) into a modern microservices landscape.
+- Implemented a business-critical SOAP interface for secure communication with the Dubai Police.
+- Ensured high code quality through unit testing (xUnit) and SOLID principles.
 
-### Software Engineer / Backend Developer - Tech Unicorn (09/2021 - 12/2022)
+### Software Developer - Tech Unicorn (09/2021 - 12/2022)
 Dubai, United Arab Emirates
-- Provided technical leadership for two developers, coordinating sprint planning, code reviews, and technical coaching.
-- Architected services within a distributed microservices landscape using .NET 6 and Azure (Service Bus, Azure Functions).
-- Built MS Teams bot applications and automated Active Directory management workflows via Microsoft Graph API integration.
-- Enforced Clean Architecture, SOLID principles, and automated CI/CD pipelines.
+- Led a team of two developers, coordinating sprints and providing technical coaching.
+- Designed services within a microservices architecture using .NET 6 and Azure (Service Bus, Functions).
+- Built CI/CD pipelines and integrated Microsoft Graph API for Active Directory management.
 
-### Full Stack / Software Developer - Syriatel Mobile Telecom (10/2018 - 02/2020)
+### Software Developer - Syriatel Mobile Telecom (10/2018 - 12/2019)
 Damascus, Syria
-- Developed enterprise applications for one of Syria's largest telecommunication operators, supporting high-load systems serving over 10 million subscribers.
-- Contributed to architecture and development of Customer Action Tracking (CAT), KYC, and prize-management platforms using .NET Core and Angular.
-- Built a configuration-driven module architecture that dynamically generated application functionality from database configuration, slashing repetitive development effort by 70%.
+- Architected internal marketing systems (CAT/KYC) for over 10 million users using .NET Core and Angular.
+- Developed a dynamic module that reduced programming effort for new modules by 70%.
 
 ## Independent Projects
 - **Reusable Component Library**: Complete suite of 30+ accessible, high-performance UI components built with C# and web standards, designed to replace heavy third-party enterprise component vendors.
@@ -73,7 +69,7 @@ Damascus, Syria
 - **C# / .NET** (Expert): .NET 8-10, .NET Core, ASP.NET Core Web API, Entity Framework Core, LINQ, xUnit
 - **Python** (Proficient): Scripting, data analysis, automation, AI tooling integration
 - **TypeScript / JavaScript** (Proficient): Angular 17+, React, Node.js
-- **Other Languages** (Adaptable): Golang, Java, SQL, VB.NET (migration experience)
+- **Other Languages** (Adaptable): SQL, VB.NET (migration experience)
 
 ### Cloud, Architecture & DevOps
 - **Cloud & Messaging**: Microsoft Azure (Service Bus, Azure Functions, App Services), Docker, RabbitMQ, Redis

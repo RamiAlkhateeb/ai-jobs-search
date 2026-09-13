@@ -27,15 +27,19 @@ These match your core engineering strength and primary career direction.
 
 **English:**
 ```
+site:linkedin.com/jobs "Senior .NET Developer" "Remote" Germany
 site:linkedin.com/jobs "Senior .NET Developer" Germany
+site:linkedin.com/jobs "Senior Backend Engineer" ".NET" "100% Remote"
 site:linkedin.com/jobs "Senior Backend Engineer" ".NET" Germany
-site:stepstone.de "Senior .NET Entwickler" Paderborn OR Bielefeld OR Remote
+site:stepstone.de "Senior .NET Entwickler" Remote
+site:stepstone.de "Senior .NET Entwickler" Paderborn OR Bielefeld
 site:stepstone.de "C# Backend Developer" Remote
 ```
 
 **German:**
 ```
-site:stepstone.de "Senior C# Entwickler" "Homeoffice" OR "Remote"
+site:stepstone.de "Senior C# Entwickler" "100% Remote" OR "Homeoffice"
+site:stepstone.de "Senior .NET Backend Entwickler" "Remote" Deutschland
 site:stepstone.de "Senior .NET Backend Entwickler" NRW
 site:de.indeed.com "Senior Softwareentwickler .NET" Paderborn
 ```
@@ -46,15 +50,18 @@ Positions focusing on scalable cloud platforms, distributed systems, and modern 
 
 **English:**
 ```
+site:linkedin.com/jobs "Cloud Engineer" "Azure" ".NET" "Remote" Germany
 site:linkedin.com/jobs "Cloud Engineer" "Azure" ".NET" Germany
+site:linkedin.com/jobs "Software Architect" ".NET" "Microservices" "Remote"
 site:linkedin.com/jobs "Software Architect" ".NET" "Microservices" Germany
 site:stepstone.de "Azure Cloud Software Engineer" Remote
 ```
 
 **German:**
 ```
+site:stepstone.de "Software Architekt" ".NET" "Azure" "100% Remote"
 site:stepstone.de "Software Architekt" ".NET" "Azure" Remote
-site:stepstone.de "Cloud Backend Entwickler" "Microservices"
+site:stepstone.de "Cloud Backend Entwickler" "Microservices" Homeoffice
 ```
 
 ### Priority 3: Tech Lead & Engineering Leadership
@@ -63,6 +70,7 @@ Senior roles bridging hands-on technical architecture with team mentoring and ag
 
 **English:**
 ```
+site:linkedin.com/jobs "Tech Lead" ".NET" "Remote" Germany
 site:linkedin.com/jobs "Tech Lead" ".NET" Germany
 site:linkedin.com/jobs "Lead Software Engineer" "C#" Germany
 site:stepstone.de "Lead Developer" ".NET" Remote
@@ -70,7 +78,7 @@ site:stepstone.de "Lead Developer" ".NET" Remote
 
 **German:**
 ```
-site:stepstone.de "Team Lead Software Development" ".NET"
+site:stepstone.de "Team Lead Software Development" ".NET" Remote
 site:stepstone.de "Technischer Lead" "Softwareentwicklung" C#
 ```
 
@@ -92,10 +100,10 @@ site:de.indeed.com "Senior Full Stack Entwickler" C#
 
 ## Location Filter
 
-When evaluating results, verify the job location fits within preferred working arrangements:
+Remote-first: prioritize 100% Remote postings. Hybrid/office roles in the Paderborn/NRW area remain acceptable, just no longer top priority.
 - **100% Remote (Germany or EU)**: Ideal (top priority)
-- **Paderborn and Ostwestfalen-Lippe (Bielefeld, Gütersloh, Detmold)**: Ideal for hybrid/office
-- **North Rhine-Westphalia (NRW - Dortmund, Münster, Düsseldorf, Cologne)**: Acceptable if hybrid with max 1 day/week on-site or monthly
+- **Paderborn and Ostwestfalen-Lippe (Bielefeld, Gütersloh, Detmold)**: Acceptable for hybrid/office (secondary preference)
+- **North Rhine-Westphalia (NRW - Dortmund, Münster, Düsseldorf, Cologne)**: Acceptable if hybrid with max 1 day/week on-site or monthly (secondary preference)
 - **Outside NRW requiring regular on-site attendance**: FAIL (Too far / relocation required)
 
 ## Language Filter

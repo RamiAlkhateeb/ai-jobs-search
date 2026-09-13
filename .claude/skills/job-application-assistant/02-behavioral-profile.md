@@ -24,7 +24,7 @@ Rami Alkhateeb's profile reflects a **Pragmatic Technical Leader and Architect**
 ## How You Work Best
 - Collaborative environments with clear ownership and autonomy.
 - High-trust engineering cultures where quality standards (code reviews, testing, CI/CD) are respected.
-- Work setups offering hybrid or remote flexibility, allowing deep focus time interspersed with team alignment.
+- Work setups offering remote-first flexibility (hybrid also welcome), allowing deep focus time interspersed with team alignment.
 
 ## Growth Areas (frame positively in applications)
 - **Expanding into formal Engineering Management:** While already performing technical leadership, mentoring, and sprint coordination, expanding into direct people management and organizational scaling is an active area of growth.
