@@ -1,6 +1,11 @@
 # Documents Folder
 
-This folder holds your actual career documents. The `/setup` command reads everything here and uses it to populate the candidate skill files under `.claude/skills/job-application-assistant/`. It is safe to re-run `/setup` as you add new documents — it merges intelligently and will never overwrite existing content without asking you first.
+Personal source documents and the per-application archive. Everything except
+`postings/` and `applications/` is passive storage now — no command reads
+`cv/`, `linkedin/`, `diplomas/`, or `references/` automatically. They're kept
+here as a personal backup since the profile in `CLAUDE.md` was originally built
+from them; update `CLAUDE.md` directly when something changes rather than
+expecting these folders to feed it.
 
 ---
 
@@ -8,92 +13,20 @@ This folder holds your actual career documents. The `/setup` command reads every
 
 ```
 documents/
-├── cv/                          # Your CV files (PDF or LaTeX)
-├── linkedin/                    # LinkedIn profile export (PDF)
-├── diplomas/                    # Degree certificates and transcripts
-├── references/                  # Reference letters
+├── cv/                          # Your master CV (backup, not read automatically)
+├── linkedin/                    # LinkedIn profile export (backup, not read automatically)
+├── diplomas/                    # Degree certificates and transcripts (backup)
+├── references/                  # Reference letters (backup)
 ├── postings/                    # Raw job posting text, pasted manually for pages Claude can't fetch
 │   └── <Company> - <Job Title>.txt  # Filename = company + job title, content = full posting text
-├── applications/                # Past job applications
+├── applications/                # Past job applications - actively used by /apply and /track
 │   └── <company>_<role>/
 │       ├── job_posting.md       # The original job posting (written by /apply, or pasted)
-│       ├── cover_letter.md     # The cover letter you submitted
-│       ├── cv_draft.md         # The CV variant you submitted
+│       ├── cover_letter.md      # The cover letter you submitted
+│       ├── cv_draft.md          # The CV variant you submitted
 │       └── outcome.md           # Result + notes (fill in after hearing back)
 └── README.md                    # This file
 ```
-
----
-
-## cv/
-
-Your master CV — the most complete, unedited version of your professional record.
-
-**Supported formats:** `.pdf`, `.tex`
-
-**What `/setup` extracts:**
-- Work experience (titles, companies, dates, bullet points)
-- Education (degrees, institutions, dates, thesis topics)
-- Technical skills
-- Awards and publications
-- Contact information
-
-**Naming:** Any filename works. If multiple files are present, `/setup` reads all of them and cross-references for consistency.
-
-**Tip:** Keep your most comprehensive CV here (not a tailored variant). The skill files are the canonical source — tailored CVs are generated per application by `/apply`.
-
----
-
-## linkedin/
-
-Your LinkedIn profile exported as a PDF.
-
-**How to export:** On LinkedIn, go to your profile → More → Save to PDF. This exports a structured summary of your profile.
-
-**Supported formats:** `.pdf`
-
-**What `/setup` extracts:**
-- Work experience and dates (cross-referenced against your CV)
-- Skills and endorsements
-- Education
-- Certifications and licenses
-- Volunteer work
-- Publications
-- About/summary section (used to infer behavioral profile additions)
-- Recommendations received (may enrich reference context)
-
-**Naming:** Any filename works. Only one LinkedIn export is expected; if multiple are present, `/setup` uses the most recently modified one.
-
----
-
-## diplomas/
-
-Degree certificates, transcripts, and any official qualifications.
-
-**Supported formats:** `.pdf`
-
-**What `/setup` extracts:**
-- Degree titles and official names (used to verify education entries)
-- Graduation dates
-- Grades or distinctions (if visible)
-- Institution names (official spelling)
-
-**Naming:** Use descriptive names, e.g. `msc_physics_ucph_2025.pdf`, `bsc_physics_ucph_2016.pdf`. Naming does not affect parsing.
-
----
-
-## references/
-
-Reference letters from former managers, supervisors, or collaborators.
-
-**Supported formats:** `.pdf`, `.txt`, `.md`
-
-**What `/setup` extracts:**
-- Referee name, title, and organization
-- Specific quotes and assessments (added to the references section of `01-candidate-profile.md`)
-- Competency language used by referees (adds behavioral signal to `02-behavioral-profile.md`)
-
-**Naming:** Use the referee's name, e.g. `reference_ole_frandsen.pdf`.
 
 ---
 
@@ -132,11 +65,11 @@ applications/
 
 ### Files within each application folder
 
-**`job_posting.md`** — The full job posting text, written by `/apply`, or paste it here. Used by `/setup` to infer which skills and role types you have targeted, and to calibrate `04-job-evaluation.md`.
+**`job_posting.md`** — The full job posting text, written by `/apply`, or paste it here.
 
-**`cover_letter.md`** — The cover letter you actually submitted. Used to extract writing style patterns and structure for `06-cover-letter-templates.md`.
+**`cover_letter.md`** — The cover letter you actually submitted.
 
-**`cv_draft.md`** — The CV variant you submitted. Used to extract profile statement styles for `05-cv-templates.md`.
+**`cv_draft.md`** — The CV variant you submitted.
 
 **`outcome.md`** — Fill this in after the application resolves. Format:
 
@@ -160,41 +93,15 @@ What would you do differently?
 Any signal about what they valued or didn't?
 ```
 
-`in_progress` marks an application that is still open (used by `/track` for interview-stage updates before a resolution). `/setup`'s calibration draws conclusions only from applications with a final status.
+`in_progress` marks an application that is still open (used by `/track` for interview-stage updates before a resolution).
 
-Application folders may also contain **`interview_prep_<stage>.md`** files written by `/interview` (one per interview stage, kept as history). `/setup` reads only the four files named above and ignores these.
-
-**What `/setup` learns from outcome.md:**
-- Which role types and companies have led to interviews (signals strong fit areas)
-- Which applications did not progress (informs the experience match calibration in `04-job-evaluation.md`)
-- Interview feedback, if you recorded it, can surface new STAR candidates
+Application folders may also contain **`interview_prep_<stage>.md`** files written by `/interview` (one per interview stage, kept as history).
 
 ---
 
-## File Format Notes
+## Note on cross-machine sync
 
-| Format | Readable by `/setup` | Notes |
-|--------|--------------------------|-------|
-| `.pdf` | Yes | Parsed directly with the Read tool |
-| `.tex` | Yes | LaTeX source — structure and content both readable |
-| `.md` | Yes | Plain text |
-| `.txt` | Yes | Plain text |
-| `.docx` | No | Convert to PDF before placing here |
-| `.png` / `.jpg` | No | Scanned documents won't be parsed — use text PDFs |
-
----
-
-## Re-running `/setup`
-
-The command is designed to be re-run as your document collection grows. Each run:
-
-1. Reads the current state of all skill files
-2. Compares extracted document content against what's already there
-3. Only proposes changes for content that is genuinely new or conflicting
-4. Never silently overwrites — conflicts are shown explicitly for your decision
-
-**When to re-run:**
-- After adding a new LinkedIn export
-- After adding reference letters
-- After recording outcomes for completed applications
-- After updating your master CV
+This whole `documents/` tree except `README.md` is gitignored — none of it, including
+`applications/`, transfers when this repo is cloned on another machine. See
+`NEXT_STEPS.md` for the open decision on whether to un-ignore `applications/` for a
+private repo.
