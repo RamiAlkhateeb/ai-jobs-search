@@ -12,7 +12,7 @@ The `site:` query templates in this file are the **WebSearch fallback** — for 
 
 Primary:
 - **stepstone.de** - Germany's leading professional job board
-- **linkedin.com/jobs** - LinkedIn job listings (filter: Germany / Remote / Paderborn / NRW); also covered by `linkedin-search` CLI
+- **linkedin.com/jobs** - LinkedIn job listings (filter: Germany / Remote / Düsseldorf / NRW); also covered by `linkedin-search` CLI
 - **freehire.me** - Multi-market developer & data aggregator; covered by `freehire-search` CLI
 - **de.indeed.com** - General job listings in Germany
 
@@ -32,7 +32,8 @@ site:linkedin.com/jobs "Senior .NET Developer" Germany
 site:linkedin.com/jobs "Senior Backend Engineer" ".NET" "100% Remote"
 site:linkedin.com/jobs "Senior Backend Engineer" ".NET" Germany
 site:stepstone.de "Senior .NET Entwickler" Remote
-site:stepstone.de "Senior .NET Entwickler" Paderborn OR Bielefeld
+site:stepstone.de "Senior .NET Entwickler" Düsseldorf
+site:linkedin.com/jobs "Senior .NET Developer" Düsseldorf
 site:stepstone.de "C# Backend Developer" Remote
 ```
 
@@ -41,7 +42,7 @@ site:stepstone.de "C# Backend Developer" Remote
 site:stepstone.de "Senior C# Entwickler" "100% Remote" OR "Homeoffice"
 site:stepstone.de "Senior .NET Backend Entwickler" "Remote" Deutschland
 site:stepstone.de "Senior .NET Backend Entwickler" NRW
-site:de.indeed.com "Senior Softwareentwickler .NET" Paderborn
+site:de.indeed.com "Senior Softwareentwickler .NET" Düsseldorf
 ```
 
 ### Priority 2: Cloud Architecture & Azure Microservices
@@ -100,22 +101,24 @@ site:de.indeed.com "Senior Full Stack Entwickler" C#
 
 ## Location Filter
 
-Remote-first: prioritize 100% Remote postings. Hybrid/office roles in the Paderborn/NRW area remain acceptable, just no longer top priority.
-- **100% Remote (Germany or EU)**: Ideal (top priority)
-- **Paderborn and Ostwestfalen-Lippe (Bielefeld, Gütersloh, Detmold)**: Acceptable for hybrid/office (secondary preference)
-- **North Rhine-Westphalia (NRW - Dortmund, Münster, Düsseldorf, Cologne)**: Acceptable if hybrid with max 1 day/week on-site or monthly (secondary preference)
-- **Outside NRW requiring regular on-site attendance**: FAIL (Too far / relocation required)
+Current base: Leer, Germany. Priority order (supersedes remote-first default):
+1. **Onsite/Hybrid in the Düsseldorf area**: Ideal (top priority) — open to relocating from Leer for the right role
+2. **100% Remote (within Germany)**: Ideal (no relocation needed)
+3. **English-speaking companies in Germany (any location)**: Acceptable (secondary)
+4. **International companies/startups (remote)**: Acceptable (secondary / wider net)
+- **On-site outside Germany, or on-site in Germany with no viable path to the Düsseldorf area or remote work**: FAIL (Too far / relocation required)
 
 ## Language Filter
 
 Your working languages:
 - **Arabic**: Native
 - **English**: Full Professional
-- **German**: Professional Working (DSH certificate from Paderborn University)
+- **German**: B2 (actively improving, not yet C1)
 
-Apply `04-job-evaluation.md`'s Language Gate:
-- Roles requiring English or German: **PASS**
-- Roles requiring German C2/Native when strictly insisted: **FLAG** for review rather than auto-fail
+Apply `04-job-evaluation.md`'s Language Gate, with this candidate-specific override:
+- Roles requiring English, or German at B2 or below (or unspecified level): **PASS**
+- Roles explicitly requiring German at C1 or above: **FAIL** (deal-breaker — do not flag-and-proceed)
+- Roles with an ambiguous German bar and no CEFR level stated (e.g. "fluent German", "verhandlungssicher"): **FLAG** for my judgment, not auto-reject
 - Roles requiring languages outside Arabic, English, or German: **FAIL**
 
 ## Date Filter

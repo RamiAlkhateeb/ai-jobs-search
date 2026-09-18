@@ -14,7 +14,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ### Identity
 - **Name:** Rami Alkhateeb
-- **Location:** Paderborn, Germany (100% Remote Germany / EU preferred, Hybrid Paderborn / NRW acceptable)
+- **Location:** Leer, Germany (current base). Open to relocating for onsite/hybrid roles in the Düsseldorf area; 100% Remote within Germany also strongly preferred — see Target Roles & Sectors for full priority order.
 - **Phone:** +49 15563730884
 - **Email:** rami13alkhateeb@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/rami13alkhateeb/
@@ -25,7 +25,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
   |----------|-------|
   | Arabic | Native or Bilingual |
   | English | Full Professional |
-  | German | Professional Working |
+  | German | B2 (actively improving; not yet C1) |
 - **CV language:** English
 
 - **Status:** Employed (Software Engineer at HILTES Software GmbH)
@@ -86,14 +86,24 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 - Solving complex enterprise integration and data-engineering challenges.
 
 ### Target Roles & Sectors
-- **Roles:** Senior Software Engineer, Senior .NET Developer, Backend Engineer, Cloud/Platform Engineer, Tech Lead
+- **Roles:** Senior Software Engineer, Senior Full-Stack Engineer, Senior .NET Developer/Engineer, Backend Engineer, Cloud/Platform Engineer, Tech Lead / Technical Lead / Engineering Lead
 - **Sectors:** Cloud/SaaS Enterprise Platforms, Distributed Systems, FinTech, Logistics, GovTech / Public Sector Tech
-- **Work Model:** 100% Remote (Germany / EU) preferred; Hybrid (Paderborn / NRW) acceptable
+- **Work Model (priority order):**
+  1. Onsite/Hybrid in the Düsseldorf area — open to relocating from current base in Leer
+  2. 100% Remote within Germany
+  3. English-speaking companies in Germany (any location)
+  4. International companies/startups (remote)
+
+### Compensation & Availability
+- **Salary benchmark:** €68,000–€90,000/year gross, benchmarked against Senior .NET / Full-Stack roles in the Düsseldorf/NRW market. Open to negotiation depending on total package.
+- **Notice period:** Currently in probationary period at HILTES Software GmbH (ends ~2026-10-15). 2-week notice during probation; standard 3-month notice to end of quarter after probation ends.
+- **Timeline goal:** First interview within 2 weeks of applying, offer within 30 days, start within 2-3 months.
 
 ### Deal-breakers
-- 100% on-site positions outside daily commute range from Paderborn / NRW.
+- 100% on-site positions with no viable path to the Düsseldorf area or remote work within Germany.
 - Environments with zero remote/hybrid flexibility.
 - Roles locked to obsolete legacy stacks with no modernization roadmap.
+- Postings that explicitly require German at C1 level or above (current level: B2). Ambiguous phrasing with no CEFR level stated (e.g. "fluent German") should be flagged for my judgment, not auto-rejected.
 
 ## Repo Structure
 - `cv/` - LaTeX CV variants (moderncv template, banking style)

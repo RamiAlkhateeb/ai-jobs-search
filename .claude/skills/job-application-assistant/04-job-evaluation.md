@@ -91,10 +91,12 @@ Does the role and company culture match the behavioral profile?
 **Red flags to research:** Department disorganization, work dominated by maintenance over development, poor chemistry with leadership, culture mismatches. Check reviews, media coverage, LinkedIn connections, and network contacts for insider perspective.
 
 ### 4. Location & Logistics (Pass/Fail + Notes)
-- 100% Remote (Germany or EU): PASS (preferred)
-- Within commute range (Paderborn, Bielefeld, OWL / NRW region): PASS (acceptable, secondary preference)
-- Hybrid with 1-2 days/week in Paderborn area: PASS (acceptable, secondary preference)
-- Requires relocation or daily on-site commute > 1h: FAIL (deal-breaker)
+Priority order (current base: Leer, Germany):
+1. Onsite/Hybrid in the Düsseldorf area: PASS (top priority — open to relocating from Leer for the right role)
+2. 100% Remote within Germany: PASS (preferred, no relocation needed)
+3. English-speaking companies in Germany (any location): PASS (secondary)
+4. International companies/startups (remote): PASS (secondary / wider net)
+- On-site outside Germany, or on-site in Germany with no viable path to the Düsseldorf area or remote work: FAIL (deal-breaker)
 - Frequent international travel (>20%): FLAG (discuss with user)
 
 ### 5. Career Alignment & Motivation (0-100)
@@ -119,7 +121,7 @@ Does this role advance career goals and contain tasks that energize?
 
 **Life situation alignment:** Consider personal constraints:
 - **Security**: Permanent contract (Unbefristet) in Germany / EU; stable, established employer or well-funded scale-up.
-- **Flexibility**: 100% Remote Germany/EU preferred; Hybrid work in Paderborn area also acceptable.
+- **Flexibility**: Open to relocating (from Leer) for onsite/hybrid roles in the Düsseldorf area; 100% Remote within Germany also strongly preferred.
 - **Professional development**: Opportunities to take architectural ownership, lead technical initiatives, and expand leadership scope.
 
 ### 6. Salary Benchmark (Optional)
