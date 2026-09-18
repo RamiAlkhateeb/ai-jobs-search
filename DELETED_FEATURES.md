@@ -47,13 +47,8 @@ duplication bug this simplification fixed.
 | Skill | What it did | Why removed |
 |---|---|---|
 | `upskill` | Compared tracked postings against the profile to find skill gaps and build a learning plan | Outside the four core needs |
-
-## Skills kept but now orphaned or degraded
-
-| Skill | Status |
-|---|---|
-| `job-application-assistant` | **Orphaned.** Its only caller, `/setup`, is deleted. Nothing invokes it. Its CV/cover-letter template sections also reference the deleted `cv/main_example.tex`. Kept on disk by explicit request during the simplification, not because anything uses it. |
-| `job-scraper` | **Degraded, not fully functional.** Depended on `.agents/` (6 TypeScript portal-CLI scrapers, needed `bun`, which was never installed on this machine) and `tools/job_key.py` (deleted with `tools/`). `/find` replaces its search function with WebSearch/WebFetch. Kept on disk by explicit request. |
+| `job-application-assistant` | The original profile/CV/cover-letter/interview-prep reference files (`01`-`09` numbered files) | Kept alive briefly after `/setup` was deleted, since nothing else called it - but its `SKILL.md` description auto-triggers on nearly the same keywords as the active `job-search` skill ("CV", "cover letter", "job posting", "interview prep"), risking Claude loading its stale LaTeX-era guidance (it still referenced the deleted `cv/main_example.tex`) from a plain conversational mention instead of the real workflow. Deleted rather than just left orphaned. |
+| `job-scraper` | The original `/scrape`-style portal search | Same auto-trigger collision risk ("job search", "find jobs" overlap with `job-search`/`/find`), on top of already being non-functional - it depended on `.agents/` (6 TypeScript portal-CLI scrapers, needed `bun`, never installed here) and `tools/job_key.py` (deleted with `tools/`). `/find` replaces its search function with WebSearch/WebFetch. |
 
 ## Infrastructure deleted
 
@@ -76,8 +71,8 @@ duplication bug this simplification fixed.
   deadline`) to 11 (`date,company,role,location,status,fit_score,source,deadline,
   notes,cv_file,cover_letter_file`). Dropped: `sector`, `role_type`, `channel`,
   `contact_person`. `fit_rating` renamed `fit_score`. This is why `/html-report`
-  (kept on disk) can't run correctly against the current tracker — it expects the
-  old columns.
+  (the one remaining kept-but-stale command — see `README.md`'s Legacy section)
+  can't run correctly against the current tracker — it expects the old columns.
 - **Dedup mechanism** changed from a separate `job_scraper/seen_jobs.json` state
   file (keyed by a canonical hash) to the tracker CSV itself (matched on company +
   role text). Coarser — a differently-phrased title for the same role can slip

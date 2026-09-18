@@ -36,27 +36,16 @@ earlier (private repo, no longer a public fork) applies here too. Options:
 3. Leave them as-is and accept that each machine builds its own local archive,
    with the tracker CSV as the only thing that's guaranteed consistent everywhere.
 
-## Medium priority — dependency gaps in kept-but-orphaned features
+## Medium priority — remaining kept-but-stale feature
 
-- **`job-scraper` skill can't run.** It depends on `.agents/` (deleted — 6
-  TypeScript portal-CLI scrapers, needed `bun`, never installed here) and
-  `tools/job_key.py` (deleted with `tools/`). If you want it working again:
-  restore `tools/job_key.py` and `tools/robots_check.py` at minimum, and either
-  restore `.agents/` or accept it running WebSearch-fallback-only. Given `/find`
-  already covers this need, the more likely answer is: **delete `job-scraper`
-  entirely** rather than repair it — nothing currently calls it.
-- **`job-application-assistant` skill is fully orphaned.** Its only caller
-  (`/setup`) was deleted. Its CV/cover-letter template sections reference
-  `cv/main_example.tex`, which no longer exists. Its interview-prep and
-  behavioral-profile content (`07-interview-prep.md`, `02-behavioral-profile.md`)
-  substantially overlaps with `.claude/skills/job-search/interview.md` and
-  `CLAUDE.md`'s Behavioral Profile section, which are the ones `/interview`
-  actually reads. **Likely candidate for deletion** unless there's a reason to
-  keep it as reference material.
 - **`/html-report` expects the old 14-column tracker schema** (`sector`, `channel`,
   `contact_person` columns that no longer exist). `/track` already regenerates
   the same dashboard from the current 11-column schema, so `/html-report` is
-  redundant as well as broken. **Likely candidate for deletion.**
+  redundant as well as broken if actually invoked. Not deleted yet since it's a
+  command (only runs when explicitly typed), not a skill that can auto-trigger —
+  lower urgency than `job-application-assistant`/`job-scraper` were, which have
+  since been deleted (see `DELETED_FEATURES.md`) for exactly that auto-trigger
+  collision risk.
 
 ## Lower priority — features intentionally not rebuilt
 

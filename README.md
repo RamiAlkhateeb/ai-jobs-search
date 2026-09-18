@@ -109,10 +109,15 @@ reports/                           Generated HTML dashboard (gitignored)
 
 ## Legacy (kept, partially stale)
 
-Two older pieces from an earlier, LaTeX/portal-scraper-based version of this workspace are kept on disk by request, not because they're fully functional. See [`NEXT_STEPS.md`](NEXT_STEPS.md) for the open question of what to do with them.
+One older piece from an earlier, LaTeX/portal-scraper-based version of this workspace is kept on disk by request, not because it's fully functional:
 
-- **`.claude/skills/job-application-assistant/`** — the original profile/CV/cover-letter/interview-prep reference files. **Currently unused by any command** (its only caller, `/setup`, was removed — see `DELETED_FEATURES.md`). Its CV-template sections also reference `cv/main_example.tex`, which no longer exists.
-- **`.claude/skills/job-scraper/`** and **`/html-report`** — the original `/scrape`-style portal search and standalone dashboard command. `/find` and `/track` replace their function. `job-scraper` depends on `.agents/` and `tools/job_key.py`, both deleted, so it cannot run as-is. `/html-report` expects tracker columns (`sector`, `channel`, `contact_person`) that the current 11-column schema doesn't have.
+- **`/html-report`** — the original standalone dashboard command. `/track` now generates the same dashboard from the current 11-column tracker schema; `/html-report` still expects the old columns (`sector`, `channel`, `contact_person`) and will misrender against today's `job_search_tracker.csv`.
+
+The `job-application-assistant` and `job-scraper` skills that used to sit alongside
+`job-search` were deleted: both auto-triggered on nearly the same keywords as the
+active `job-search` skill ("CV", "cover letter", "job search"), risking Claude
+loading stale or broken guidance from a plain conversational mention rather than the
+real workflow. See `DELETED_FEATURES.md`.
 
 ## Notes
 

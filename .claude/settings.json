@@ -1,9 +1,7 @@
 {
   "permissions": {
     "allow": [
-      "Skill(job-search)",
-      "Skill(job-application-assistant)",
-      "Skill(job-scraper)"
+      "Skill(job-search)"
     ]
   }
 }
