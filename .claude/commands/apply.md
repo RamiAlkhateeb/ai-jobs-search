@@ -80,7 +80,14 @@ Dispatch a `general-purpose` agent with both drafts and the full posting text
 
 ## Step 4: Apply Feedback
 
-Apply Part A edits directly with `Edit`. Work through Part B by judgment — add
+**Before applying any edit tagged `"reason": "grounding"`, verify it yourself against
+CLAUDE.md** — `grep` for the disputed phrase or read the relevant section. The
+reviewer runs in a fresh context and can misread or hallucinate an audit despite
+having the file open; a confidently-wrong "this isn't grounded" edit is exactly the
+failure mode that quietly replaces good, accurate, on-file content with something
+vaguer or worse. Reject any grounding edit that doesn't check out, and say why.
+
+Apply the remaining Part A edits directly with `Edit`. Work through Part B by judgment — add
 missed keywords to experience bullets (not the profile statement), weave verified
 company research into the motivation paragraph (re-verify anything the reviewer
 found before trusting it), fix passive/generic phrasing, apply writing-style fixes.
