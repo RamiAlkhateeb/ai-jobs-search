@@ -57,9 +57,11 @@ Then update the archive folder:
   ## Notes
   <feedback, verbatim where he remembers it, dated, appended never overwritten>
   ```
-- **`cv_<role>.md` / `cover_<role>.md`** — copy (never move) the submitted files from
+- **`cv_draft.md` / `cover_letter.md`** — copy (never move) the submitted files from
   the tracker row's `cv_file`/`cover_letter_file` columns, if not already archived.
-  If a file already exists here, leave it — it's what was actually submitted.
+  These exact names matter: `/setup`'s Path A calibration parses archive folders by
+  this filename. If a file already exists here, leave it — it's what was actually
+  submitted.
 - **`job_posting.md`** — if missing (application predates `/apply`, or came from
   outside the workflow), WebFetch the `source` URL (escalate per `SKILL.md` on a
   403) or ask him to paste it. Never reconstruct a posting from memory.
