@@ -149,7 +149,13 @@ LaTeX CV, which ran 655 prose words). Section budgets:
 | Education | 90-100 | 2-3 entries, 1 line detail each |
 | Languages / Awards / References | 50-60 | 1 line each |
 
-Check with `wc -w` on the drafted section.
+Check with `wc -w` on the drafted section — note this counts Markdown syntax
+(`**`, `-`, links) too, so it runs a bit high relative to the 655-word prose-only
+calibration figure above. Treat the ceiling as firm and the floor as a prompt to
+double-check, not a target to hit: a posting for a narrower IC role genuinely
+supports less content than a Lead/Architect posting, and a CV that lands under
+budget because there's nothing more truthful and relevant to add is correct as is.
+Never add a bullet, a project, or a sentence just to close the gap.
 
 **Relevance-weighted cutting (how to shrink, never mechanically).** Score every
 candidate line on: (1) relevance to *this* posting, (2) uniqueness — is it the only

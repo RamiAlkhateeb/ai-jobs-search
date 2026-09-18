@@ -124,6 +124,15 @@ underscores collapsed, leading/trailing underscores trimmed (e.g. `Novo Nordisk 
 → `novo_nordisk_as`). If that yields an empty string, ask for a company/role with at
 least one letter or digit rather than writing to an empty path.
 
+**Use the company's common/trading name, not its full registered legal entity name,
+when they differ** (e.g. a posting from "CARAT Ges. für Organisation und
+Softwareentwicklung" → `carat`, matching how the company refers to itself in its own
+materials). The mechanical rule alone produces an unwieldy slug from a long legal
+name — use judgment, but stay consistent: the CV filename
+(`cv/<company>_<role>.md`), the cover letter filename, and this archive folder must
+all use the **same** derived slug, so a tracker row's `cv_file` and its archive
+folder are never one click apart.
+
 Write the verbatim Step-0 posting text to
 `documents/applications/<company>_<role>/job_posting.md`, creating the folder if
 needed. **If it already exists, leave it** — the archived copy is what was actually
