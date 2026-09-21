@@ -139,13 +139,22 @@ Pick the closest match, then tailor to the specific posting — never paste unch
 > workflow engines. Dedicated to building resilient, observable, and
 > cost-effective cloud services.
 
+**Section order: Profile, Work Experience, Technical Skills, Education, Languages/
+Awards/References** — experience before skills, matching the adopted reference
+`documents/cv/SoftwareEngineer - Rami.docx` and `render.js`'s section order. Section
+*content* is still drafted in this order below (profile statement → competencies →
+experience bullets), since the writing guidance is easier to follow that way, but
+`render.js` reorders them to Profile → Experience → Skills → Education when it
+builds the JSON into the document — the JSON's field order does not need to match
+the rendered order.
+
 **Target 620–700 words total, hard ceiling 750** (calibrated against the old 2-page
 LaTeX CV, which ran 655 prose words). Section budgets:
 
 | Section | Words | Notes |
 |---|---|---|
 | Profile statement | 55-70 | 1 paragraph, tailored per role, not generic |
-| Core Competencies | 90-100 | 5 bullets, bold label + 1 line each |
+| Technical Skills (`competencies` in the JSON) | 90-100 | 5 bullets, bold label + 1 line each |
 | Experience — most recent | 110-125 | 4-5 bullets |
 | Experience — role 2 | 75-90 | 3-4 bullets |
 | Experience — role 3 | 55-65 | 2-3 bullets |

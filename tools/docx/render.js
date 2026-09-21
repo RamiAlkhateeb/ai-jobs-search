@@ -78,12 +78,9 @@ function buildCV(d) {
 
   children.push(sectionHeading("PROFILE"), para(d.profile));
 
-  children.push(sectionHeading("CORE COMPETENCIES"));
-  for (const c of d.competencies || []) {
-    children.push(bullet(typeof c === "string" ? c : `**${c.label}**: ${c.text}`));
-  }
-
-  children.push(sectionHeading("PROFESSIONAL EXPERIENCE"));
+  // Experience before skills - matches documents/cv/SoftwareEngineer - Rami.docx,
+  // the adopted reference for section order and heading names.
+  children.push(sectionHeading("WORK EXPERIENCE"));
   for (const job of d.experience || []) {
     const orgLoc = [job.org, job.location].filter(Boolean).join(", ");
     children.push(new Paragraph({
@@ -97,6 +94,11 @@ function buildCV(d) {
       ],
     }));
     for (const b of job.bullets || []) children.push(bullet(b));
+  }
+
+  children.push(sectionHeading("TECHNICAL SKILLS"));
+  for (const c of d.competencies || []) {
+    children.push(bullet(typeof c === "string" ? c : `**${c.label}**: ${c.text}`));
   }
 
   children.push(sectionHeading("EDUCATION"));
