@@ -1,19 +1,20 @@
 # AI Job Search
 
-Rami Alkhateeb's personal job-search workspace, running on [Claude Code](https://claude.com/claude-code). Private repo, no distribution/CI machinery, no runtime dependencies beyond Claude Code itself.
+Rami Alkhateeb's personal job-search workspace, running on [Claude Code](https://claude.com/claude-code). Private repo, no distribution/CI machinery. CV/cover-letter rendering needs Node.js — see Prerequisites.
 
 Started as a fork of a public job-search framework, then simplified from ~30,700 lines to ~4,400. See [`DELETED_FEATURES.md`](DELETED_FEATURES.md) for what was cut and why, and [`NEXT_STEPS.md`](NEXT_STEPS.md) for open items and ideas.
 
 ## Continuing on a new machine
 
-This repo is the whole setup — clone it and go, nothing to install:
+Clone it, install the one dependency, and go:
 
 ```bash
 git clone https://github.com/RamiAlkhateeb/ai-jobs-search.git
 cd ai-jobs-search
+npm install   # one-time per machine - installs the docx package used to render CVs/cover letters
 ```
 
-Open the folder in [Claude Code](https://claude.com/claude-code) and start with any of the four commands below. `CLAUDE.md` already has the full candidate profile — there is no setup step. No Python, no Node, no LaTeX distribution needed; CVs and cover letters are plain Markdown files pasted into Word by hand.
+Open the folder in [Claude Code](https://claude.com/claude-code) and start with any of the four commands below. `CLAUDE.md` already has the full candidate profile — there is no setup step. No Python, no LaTeX distribution needed; CVs and cover letters render directly to `.docx` via `tools/docx/render.js`.
 
 ## Workflow
 
@@ -23,7 +24,7 @@ Open the folder in [Claude Code](https://claude.com/claude-code) and start with 
   v                     v                          v
 Search postings    Evaluate fit              Update status
 (WebSearch/         Draft CV + cover letter   (applied/interview/
-WebFetch)           (Markdown)                 offer/hired/rejected)
+WebFetch)           (.docx, ready to send)     offer/hired/rejected)
   |                     |                          |
   v                     v                          v
 Score + record      Reviewer agent            Regenerate dashboard
@@ -51,9 +52,9 @@ Searches via `WebSearch`/`WebFetch` using the queries in `.claude/skills/job-sea
 /apply                # then paste the posting text directly
 ```
 
-Runs the full fit evaluation, asks for a go/no-go, then drafts `cv/<company>_<role>.md` and `cover_letters/<company>_<role>.md`. A second Claude agent reviews both against `CLAUDE.md` and the posting before a final revision pass. Updates the tracker row to `drafted` and archives the posting text under `documents/applications/<company>_<role>/job_posting.md`.
+Runs the full fit evaluation, asks for a go/no-go, then drafts the content, has a second Claude agent review it against `CLAUDE.md` and the posting, and renders the final `cv/<company>_<role>.docx` and `cover_letters/<company>_<role>.docx` directly. Updates the tracker row to `drafted` and archives the posting text under `documents/applications/<company>_<role>/job_posting.md`.
 
-**After drafting:** open the two `.md` files, paste the content into your own Word template, review, then submit. Nothing here produces a `.docx` or `.pdf` automatically.
+**After drafting:** open the two `.docx` files, do a final read-through, then submit as-is. No manual Word template or paste step needed.
 
 ### `/track` — record what happened and see the dashboard
 
@@ -85,7 +86,16 @@ Only works on applications already in the tracker with status `interview` or `of
 
 ## Prerequisites
 
-Just [Claude Code](https://claude.com/claude-code). CVs and cover letters are plain Markdown — no LaTeX, no Python, no Node runtime required.
+[Claude Code](https://claude.com/claude-code), plus **Node.js** (already needed for
+nothing else in this repo) so `tools/docx/render.js` can generate `.docx` files. Run
+`npm install` once per machine to fetch the `docx` package into the gitignored
+`node_modules/`. No Python, no LaTeX distribution required.
+
+Visual verification of a rendered `.docx` (converting to PDF and inspecting the
+page image) additionally needs LibreOffice (`soffice`) and Poppler (`pdftoppm`) —
+optional; without them, `/apply` falls back to structural verification (valid file,
+expected content present) and says so explicitly rather than claiming a visual check
+that didn't happen.
 
 ## Structure
 
@@ -93,15 +103,17 @@ Just [Claude Code](https://claude.com/claude-code). CVs and cover letters are pl
 CLAUDE.md                          Candidate profile - the single source of truth
 DELETED_FEATURES.md                What existed in the original framework and was cut
 NEXT_STEPS.md                      Open items, known gaps, ideas for later
+package.json                       Declares the docx dependency (npm install once per machine)
+tools/docx/render.js               Renders CV/cover-letter JSON into finished .docx files
 .claude/commands/
   find.md                          Search + score + shortlist
-  apply.md                         Evaluate + draft + record
+  apply.md                         Evaluate + draft + render + record
   track.md                         Status updates + HTML dashboard
   interview.md                     Interview prep pack
 .claude/skills/job-search/         Writing style, CV/letter structure, scoring rubric,
-                                    saved search queries, STAR examples
+                                    saved search queries, STAR examples, docx schema
 job_search_tracker.csv             Application record and dedup store
-cv/, cover_letters/                Drafted Markdown outputs
+cv/, cover_letters/                Rendered .docx outputs, ready to submit
 documents/                         Source documents + per-application archive (gitignored)
 company_research/                  Cached company research (gitignored)
 reports/                           Generated HTML dashboard (gitignored)

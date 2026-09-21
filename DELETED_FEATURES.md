@@ -77,9 +77,20 @@ duplication bug this simplification fixed.
   file (keyed by a canonical hash) to the tracker CSV itself (matched on company +
   role text). Coarser — a differently-phrased title for the same role can slip
   through — but it means one file is both the record and the dedup store.
-- **CV/cover-letter filenames** changed from `cv/main_<company>_<role>.tex` /
-  `cover_letters/cover_<company>_<role>.tex` to `cv/<company>_<role>.md` /
-  `cover_letters/<company>_<role>.md`, matching the archive folder's slug exactly
-  (see `apply.md`'s naming rule).
-- **Archived draft filenames** in `documents/applications/<company>_<role>/` changed
-  from `cv_draft.tex`/`cover_letter.tex` to `cv_draft.md`/`cover_letter.md`.
+- **CV/cover-letter output format** went through two changes. First (2026-09-18):
+  LaTeX/PDF → Markdown, pasted into Word by hand (`cv/main_<company>_<role>.tex` →
+  `cv/<company>_<role>.md`). Second (2026-09-21): Markdown → rendered `.docx` files
+  produced directly by `tools/docx/render.js` (`cv/<company>_<role>.md` →
+  `cv/<company>_<role>.docx`), so no manual paste-into-Word step remains. Both
+  changes kept the same filename slug convention (matching the archive folder,
+  see `apply.md`'s naming rule) - only the extension changed.
+- **Archived draft filenames** in `documents/applications/<company>_<role>/` went
+  through the same two changes: `cv_draft.tex`/`cover_letter.tex` → `cv_draft.md`/
+  `cover_letter.md` → `cv_draft.docx`/`cover_letter.docx`.
+- **The three `.md` CV/cover-letter drafts written during the Markdown era**
+  (`jsp_international_software_engineer`, `carat_senior_developer_csharp_fullstack`,
+  `chargecloud_fullstack_engineer` - the last one incomplete, superseded mid-review
+  by real `.docx` materials from a separate Claude web session) were **not**
+  retroactively converted to `.docx` when this second migration happened. They
+  still exist as `.md` files in `cv/`/`cover_letters/` and are stale relative to
+  the current output format. See `NEXT_STEPS.md`.

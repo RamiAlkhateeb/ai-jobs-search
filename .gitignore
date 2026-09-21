@@ -39,3 +39,4 @@ reports/
 
 # Company research cache (/apply, /interview - personal search history)
 company_research/*.json
+node_modules

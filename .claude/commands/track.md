@@ -57,10 +57,10 @@ Then update the archive folder:
   ## Notes
   <feedback, verbatim where he remembers it, dated, appended never overwritten>
   ```
-- **`cv_draft.md` / `cover_letter.md`** — copy (never move) the submitted files from
-  the tracker row's `cv_file`/`cover_letter_file` columns, if not already archived.
-  Use these exact filenames consistently across applications. If a file already
-  exists here, leave it — it's what was actually submitted.
+- **`cv_draft.docx` / `cover_letter.docx`** — copy (never move) the submitted files
+  from the tracker row's `cv_file`/`cover_letter_file` columns, if not already
+  archived. Use these exact filenames consistently across applications. If a file
+  already exists here, leave it — it's what was actually submitted.
 - **`job_posting.md`** — if missing (application predates `/apply`, or came from
   outside the workflow), WebFetch the `source` URL (escalate per `SKILL.md` on a
   403) or ask him to paste it. Never reconstruct a posting from memory.

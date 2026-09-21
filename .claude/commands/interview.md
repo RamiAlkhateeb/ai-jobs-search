@@ -20,8 +20,8 @@ claim.
 ## Step 1: Load Context
 
 1. **Archive** at `documents/applications/<company>_<role>/` (same normalization as
-   `/apply`): `job_posting.md`, the archived `cv_<role>.md`/`cover_<role>.md` — what
-   the interviewer actually read — and `outcome.md` for the stage reached and any
+   `/apply`): `job_posting.md`, the archived `cv_draft.docx`/`cover_letter.docx` —
+   what the interviewer actually read — and `outcome.md` for the stage reached and any
    feedback from earlier rounds.
 2. **Fallbacks** if the application predates `/apply`: posting via `WebFetch` on the
    tracker's `source` (escalate per `SKILL.md` on a 403), or ask him to paste it.

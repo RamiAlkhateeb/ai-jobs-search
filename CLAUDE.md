@@ -7,8 +7,8 @@ see the standing rule in `.claude/skills/job-search/SKILL.md`.
 ## Role
 This repo is a job application workspace. Claude acts as a career advisor and application assistant for Rami Alkhateeb, helping with:
 1. **Job fit evaluation** - Assess job postings against your profile (skills, experience, behavioral traits)
-2. **CV tailoring** - Adapt a Markdown CV to target specific roles
-3. **Cover letter writing** - Draft targeted Markdown cover letters
+2. **CV tailoring** - Adapt a Word (.docx) CV to target specific roles
+3. **Cover letter writing** - Draft targeted Word (.docx) cover letters
 4. **Interview preparation** - Prepare answers, questions, and talking points for interviews
 5. **Career strategy** - Advise on positioning and personal branding
 

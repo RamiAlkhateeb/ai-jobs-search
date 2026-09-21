@@ -1,0 +1,8 @@
+{
+  "name": "ai-job-search",
+  "private": true,
+  "description": "Rendering tools for the job-search workspace. See tools/docx/render.js.",
+  "dependencies": {
+    "docx": "^9.0.0"
+  }
+}

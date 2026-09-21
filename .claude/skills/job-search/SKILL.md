@@ -8,12 +8,16 @@ description: >
 
 # Job Search Skill
 
-CVs and cover letters are plain **Markdown**, hand-off files he pastes into his own
-Word template — there is no compile step and no PDF. All facts come from **CLAUDE.md**
-(the single source of truth for his profile). A fact confirmed in chat but never
-written into CLAUDE.md **will be stripped from a later draft as a fabrication** — the
-loss is silent, a real achievement quietly disappears from every future CV. If he
-confirms or corrects a fact mid-conversation, update CLAUDE.md in the same turn.
+CVs and cover letters are finished **Word (.docx) files**, generated directly by
+`tools/docx/render.js` — no manual paste-into-Word step, and no LaTeX/PDF pipeline.
+Draft the content as structured text first (profile statement, competency bullets,
+experience bullets, etc.) exactly as before, then convert that content into the JSON
+shape `render.js` expects and run it. See "Rendering to Word (.docx)" below for the
+schema and command. All facts come from **CLAUDE.md** (the single source of truth
+for his profile). A fact confirmed in chat but never written into CLAUDE.md **will
+be stripped from a later draft as a fabrication** — the loss is silent, a real
+achievement quietly disappears from every future CV. If he confirms or corrects a
+fact mid-conversation, update CLAUDE.md in the same turn.
 
 ---
 
@@ -149,13 +153,15 @@ LaTeX CV, which ran 655 prose words). Section budgets:
 | Education | 90-100 | 2-3 entries, 1 line detail each |
 | Languages / Awards / References | 50-60 | 1 line each |
 
-Check with `wc -w` on the drafted section — note this counts Markdown syntax
-(`**`, `-`, links) too, so it runs a bit high relative to the 655-word prose-only
-calibration figure above. Treat the ceiling as firm and the floor as a prompt to
-double-check, not a target to hit: a posting for a narrower IC role genuinely
-supports less content than a Lead/Architect posting, and a CV that lands under
-budget because there's nothing more truthful and relevant to add is correct as is.
-Never add a bullet, a project, or a sentence just to close the gap.
+Check the word count on the drafted **plain-text content**, before it goes into the
+render JSON — write the section text to a scratch file and run `wc -w`, or count by
+eye for a short section. The 655-word calibration figure is itself prose-only, so
+this stays an apples-to-apples comparison once rendering is a separate step. Treat
+the ceiling as firm and the floor as a prompt to double-check, not a target to hit:
+a posting for a narrower IC role genuinely supports less content than a Lead/
+Architect posting, and a CV that lands under budget because there's nothing more
+truthful and relevant to add is correct as is. Never add a bullet, a project, or a
+sentence just to close the gap.
 
 **Relevance-weighted cutting (how to shrink, never mechanically).** Score every
 candidate line on: (1) relevance to *this* posting, (2) uniqueness — is it the only
@@ -196,6 +202,90 @@ Engage nice-to-haves by name where the profile genuinely supports the adjacency.
 
 ---
 
+## Rendering to Word (.docx)
+
+Once the CV and cover letter content is drafted, reviewed, and within budget as
+plain text, convert it to the JSON shape below and render with:
+
+```bash
+node tools/docx/render.js cv <scratch>/cv.json cv/<company>_<role>.docx
+node tools/docx/render.js letter <scratch>/letter.json cover_letters/<company>_<role>.docx
+```
+
+Write the two JSON files to the session scratchpad, not the repo — they're an
+intermediate build input, not a deliverable. `**bold**` markers inside any text
+field render as bold spans; everything else renders as plain text. Bullet lines
+are plain strings unless they carry a bold label (see `competencies`/`bullets`
+below), and the numbering starts fresh in each list.
+
+**First run on a machine:** `npm install` once at the repo root (installs the
+`docx` package into `node_modules/`, gitignored). Node.js is the only new runtime
+dependency this introduces.
+
+### CV JSON schema
+
+```json
+{
+  "name": "Rami Alkhateeb",
+  "tagline": "optional subtitle line under the name",
+  "location": "Leer, Germany",
+  "phone": "+49 15563730884",
+  "email": "rami13alkhateeb@gmail.com",
+  "links": [{"label": "LinkedIn"}, {"label": "GitHub"}],
+  "profile": "profile statement paragraph",
+  "competencies": [{"label": "Full-Stack Development", "text": "C#, .NET, Angular..."}],
+  "experience": [
+    {"title": "Senior Software Engineer", "org": "HILTES Software GmbH", "location": "Leer, Germany",
+     "dates": "Apr 2026-Present", "bullets": ["bullet one", "bullet two with **bold** span"]}
+  ],
+  "education": [{"degree": "B.Sc. ...", "org": "Al-Baath University", "dates": "2013-2018", "detail": "one line of detail"}],
+  "languages": "Arabic (Native) · English (Full Professional) · German (B2)",
+  "awards": ["1st Team Rank, Al-Baath Collegiate Programming Contest"],
+  "references": "Available upon request."
+}
+```
+
+### Cover letter JSON schema
+
+```json
+{
+  "name": "Rami Alkhateeb",
+  "email": "rami13alkhateeb@gmail.com",
+  "phone": "+49 15563730884",
+  "linkedin": "LinkedIn",
+  "date": "YYYY-MM-DD",
+  "salutation": "Dear [Company] Hiring Team,",
+  "paragraphs": ["opening paragraph", "motivation paragraph", "bullet-intro sentence"],
+  "bullets": [{"label": "Full-stack delivery", "text": "concrete achievement"}],
+  "closingParagraphs": ["personal-fit paragraph", "I look forward to hearing from you."],
+  "signoff": "Kind regards,",
+  "signature": "Rami Alkhateeb"
+}
+```
+
+### Verification
+
+Try to render and inspect visually first:
+
+```bash
+soffice --headless --convert-to pdf cv/<company>_<role>.docx   # if LibreOffice is installed
+pdftoppm -jpeg -r 100 <name>.pdf page && ls page-*.jpg          # then Read the images
+```
+
+If `soffice`/`pdftoppm` aren't installed (they weren't on this machine as of the
+last check — verify rather than assuming), fall back to structural verification and
+say so explicitly rather than claiming a visual check that didn't happen:
+
+```bash
+unzip -l cv/<company>_<role>.docx                 # valid zip, expected internal files present
+unzip -p cv/<company>_<role>.docx word/document.xml | grep -c '<w:p[ >]'   # sanity count, compare to </w:p> count
+```
+
+Then extract plain text (strip XML tags from `word/document.xml`) and spot-check
+that key phrases and bold labels are present and no content was dropped. Report the
+verification method actually used in the final summary - never imply a visual check
+happened when only the structural fallback was available.
+
 ## Application-form fields (the optional third artifact)
 
 Some postings (Personio, SAP SuccessFactors, Workday and similar German ATS
@@ -231,8 +321,9 @@ question asked.
 - [ ] Profile statement / opening tailored to this specific role, not generic
 - [ ] Every stated requirement addressed — matched or honestly gapped
 - [ ] No em-dashes, no clichés, every claim backed by a specific example
-- [ ] CV within word budget (`wc -w` per section); cover letter 250-300 words
+- [ ] CV within word budget (checked on the plain-text draft); cover letter 250-300 words
 - [ ] In-progress qualifications say so explicitly, consistently across sections
 - [ ] Dates are real ranges, not bare years
 - [ ] Claude Code named explicitly wherever agentic coding / AI tooling comes up
 - [ ] Cover letter addressed correctly (named person, or "Dear [Company] Hiring Team,")
+- [ ] Both `.docx` files rendered via `tools/docx/render.js` and verified (visually if `soffice`/`pdftoppm` are available, structurally with the stated method otherwise - never claim a check that didn't happen)

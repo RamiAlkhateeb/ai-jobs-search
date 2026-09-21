@@ -59,13 +59,31 @@ From the old `/outcome` command, dropped when it was merged into `/track` (see
   `no_response`. Same call: add back if the tracker starts accumulating old
   unresolved rows that clutter the dashboard.
 
+## Resolved (2026-09-21): CV/cover letters now render directly to .docx
+
+`/apply` used to produce `.md` files pasted into Word by hand. `tools/docx/render.js`
+(using the `docx` npm package) now renders finished `.docx` files directly - see
+`DELETED_FEATURES.md`'s format-changes section and `SKILL.md`'s "Rendering to Word"
+section for the schema. Two loose ends from this change:
+
+- **The three `.md` drafts from the Markdown era were not retroactively converted**
+  (`cv/jsp_international_software_engineer.md`,
+  `cv/carat_senior_developer_csharp_fullstack.md`, and the incomplete
+  `chargecloud_fullstack_engineer.md` pair, superseded by real `.docx` materials
+  from elsewhere). They're stale relative to the current format. Low urgency since
+  JSP and CARAT aren't submitted yet (re-run `/apply` on them to get proper `.docx`
+  output before actually applying) and chargecloud already has real `.docx`
+  materials from outside this repo.
+- **No LibreOffice/pandoc/Poppler on this machine**, so `/apply`'s render-and-verify
+  step falls back to structural checks (valid zip, balanced XML, extracted-text
+  spot-check) instead of an actual visual read of the rendered page. This has
+  worked fine so far but has not caught a real layout bug, because there hasn't
+  been one to catch - if a `.docx` ever renders visually wrong in Word despite
+  passing the structural check, that's the signal to install LibreOffice for real
+  visual verification rather than trusting the fallback further.
+
 ## Ideas, not commitments
 
-- **Automate the Markdown-to-Word step.** Right now `/apply` produces `.md` files
-  that get pasted into a Word template by hand. If that becomes tedious, options
-  range from a Word template with consistent heading styles (paste-and-format-once)
-  to a script using the `docx` npm package (Node is already on this machine) or
-  Claude's own `.docx` generation for a document produced on demand.
 - **Salary benchmarking.** The old `salary_lookup.py` was never functional in
   this workspace anyway (no `salary_data.json` existed). `scoring.md` currently
   suggests manual WebSearch for salary context. Worth deciding if that's good
