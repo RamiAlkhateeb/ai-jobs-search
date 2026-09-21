@@ -129,6 +129,12 @@ Verify per `SKILL.md`'s "Rendering to Word" section — visually via `soffice`/
 `pdftoppm` if installed, structurally (valid zip, balanced XML tags, extracted-text
 spot-check) if not. State plainly in Step 7 which method was actually used.
 
+**Then run the ATS text-extraction check from `SKILL.md` on both rendered files —
+mandatory, not optional.** This is a distinct check from the structural
+verification above: it has caught a real bug (a right-aligned date field
+concatenating onto the preceding text with zero separator, invisible in Word,
+fatal to a naive ATS parser). Fix and re-render before proceeding if it finds one.
+
 ## Step 7: Present and Record
 
 ### Verification checklist
@@ -136,7 +142,8 @@ Report pass/fail: facts grounded in CLAUDE.md · no fabricated skills/dates/empl
 · company claims independently verified · every stated requirement addressed ·
 gaps honestly acknowledged · no em-dashes/clichés · word budgets met · Claude Code
 named where relevant · cover letter addressed correctly · both `.docx` files
-rendered and verified (say which method).
+rendered and verified (say which method) · **ATS text-extraction check passed on
+both files (say what was checked, not just "passed")**.
 
 ### Record in the tracker
 

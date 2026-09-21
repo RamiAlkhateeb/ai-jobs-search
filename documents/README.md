@@ -101,7 +101,8 @@ Application folders may also contain **`interview_prep_<stage>.md`** files writt
 
 ## Note on cross-machine sync
 
-This whole `documents/` tree except `README.md` is gitignored — none of it, including
-`applications/`, transfers when this repo is cloned on another machine. See
-`NEXT_STEPS.md` for the open decision on whether to un-ignore `applications/` for a
-private repo.
+This whole `documents/` tree is tracked and pushed (private repo only — never push
+this repo to a public fork or remote). Cloning on another machine brings every
+archived application, source CV, and LinkedIn export with it. `company_research/`
+(cached company lookups) and `reports/` (the generated dashboard) remain gitignored
+separately — both regenerate cheaply, so there's less reason to version them.

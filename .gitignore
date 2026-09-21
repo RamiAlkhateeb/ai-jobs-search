@@ -21,19 +21,6 @@ Thumbs.db
 # Skills lock (auto-generated)
 skills-lock.json
 
-# documents/ subfolder contents are personal - only README and folder structure are tracked
-documents/cv/**
-documents/linkedin/**
-documents/diplomas/**
-documents/references/**
-# Also where /interview saves its prep packs (interview_prep_<stage>.md): these
-# name the employers applied to, quote what was submitted, and set out the
-# candidate's weak points.
-documents/applications/**
-documents/postings/**
-documents/interview/**
-!documents/**/.gitkeep
-
 # Generated reports (personal output from /track and /html-report)
 reports/
 

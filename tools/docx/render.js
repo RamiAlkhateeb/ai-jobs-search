@@ -10,7 +10,7 @@
  */
 const {
   Document, Packer, Paragraph, TextRun, AlignmentType, BorderStyle,
-  LevelFormat, PositionalTab, PositionalTabAlignment, PositionalTabLeader,
+  LevelFormat,
 } = require("docx");
 const fs = require("fs");
 
@@ -89,7 +89,14 @@ function buildCV(d) {
       children: [
         new TextRun({ text: job.title, bold: true, size: 22 }),
         new TextRun({ text: `  |  ${orgLoc}`, size: 22, color: GREY }),
-        new TextRun({ children: [new PositionalTab({ alignment: PositionalTabAlignment.RIGHT, leader: PositionalTabLeader.NONE, relativeTo: "margin" })] }),
+        // A literal tab character, not PositionalTab: PositionalTab renders the
+        // visual right-alignment correctly in Word, but a naive ATS text
+        // extraction (strip XML tags, keep <w:t> text) drops it entirely,
+        // concatenating the org/location directly onto the date with no
+        // separator at all (confirmed: "HILTES04/2026 - Present"). A real tab
+        // character survives extraction as whitespace and still honors the
+        // right tab stop above.
+        new TextRun({ text: "\t", size: 20, color: GREY }),
         new TextRun({ text: job.dates, italics: true, size: 20, color: GREY }),
       ],
     }));

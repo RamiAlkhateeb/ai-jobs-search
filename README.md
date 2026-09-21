@@ -114,7 +114,7 @@ tools/docx/render.js               Renders CV/cover-letter JSON into finished .d
                                     saved search queries, STAR examples, docx schema
 job_search_tracker.csv             Application record and dedup store
 cv/, cover_letters/                Rendered .docx outputs, ready to submit
-documents/                         Source documents + per-application archive (gitignored)
+documents/                         Source documents + per-application archive (tracked - private repo)
 company_research/                  Cached company research (gitignored)
 reports/                           Generated HTML dashboard (gitignored)
 ```
@@ -134,4 +134,4 @@ real workflow. See `DELETED_FEATURES.md`.
 ## Notes
 
 - `job_search_tracker.csv` is tracked and pushed (private repo only — never push it to a public fork or remote).
-- `documents/applications/`, `company_research/`, and `reports/` are gitignored: personal application content, cached research, and generated dashboards stay local to each machine. If you want application history to follow you across machines too, it needs to either be un-ignored (same privacy caveat as the tracker) or synced some other way.
+- `documents/` (including `documents/applications/`) is tracked and pushed (private repo only — never push it to a public fork or remote, same caveat as the tracker). `company_research/` and `reports/` remain gitignored: cached research and generated dashboards stay local to each machine, both cheaply regenerable.

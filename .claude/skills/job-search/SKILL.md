@@ -295,6 +295,48 @@ that key phrases and bold labels are present and no content was dropped. Report 
 verification method actually used in the final summary - never imply a visual check
 happened when only the structural fallback was available.
 
+### ATS text-extraction check (mandatory, every render)
+
+A `.docx` that looks correct in Word can still extract as garbage to an ATS parser
+that does a naive "strip tags, read `<w:t>` runs" pass — this is a confirmed,
+real failure mode, not a theoretical one: an earlier version of this renderer used
+`PositionalTab` to right-align each job's date, which renders correctly in Word but
+leaves **no separator at all** in the extracted text, concatenating the org name
+directly onto the date (`"HILTES04/2026 – Present"`). `PositionalTab` was replaced
+with a literal tab-character `TextRun`, which extracts as whitespace *and* still
+honors the tab stop for right-alignment. Any future layout change that introduces a
+new adjacency between two text runs (a label next to a value, a right-aligned field)
+needs the same scrutiny — a `PositionalTab`, an image, or a text box can look right
+and extract wrong.
+
+Run this after every render, on the actual output file, not just once when the
+renderer was written:
+
+```bash
+unzip -p cv/<company>_<role>.docx word/document.xml | node -e "
+const s = require('fs').readFileSync(0,'utf8');
+const paras = s.split(/<\/w:p>/).map(p => p.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim()).filter(Boolean);
+paras.forEach((p,i) => console.log(i, JSON.stringify(p)));
+"
+```
+
+Check the printed output for:
+- **No two distinct fields run together with zero separator** — every job-header
+  line should read `Title  |  Org, Location<whitespace>Dates`, never
+  `OrgDates` glued together.
+- **Email and phone appear as literal text**, not only inside a link target.
+- **Reading order matches the visual order** top to bottom — trivially true for
+  this renderer's single-column paragraph layout, but re-check if the layout ever
+  grows a table or multi-column section.
+- **No `(cid:NNN)` markers or `<0xFFFD>` replacement characters** — unlikely with
+  `docx`'s native Unicode text runs (unlike a font-mapped PDF), but confirm rather
+  than assume.
+
+Report this check's result explicitly in the final summary, the same way the
+render-verification method is reported — "ATS text-extraction check: no separator
+issues, contact info present as text, reading order correct" or name the specific
+problem found and fixed.
+
 ## Application-form fields (the optional third artifact)
 
 Some postings (Personio, SAP SuccessFactors, Workday and similar German ATS

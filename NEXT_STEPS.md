@@ -4,37 +4,21 @@ Open items and decisions left on the table after the 2026-09-18 simplification.
 Nothing here is broken in a way that stops the four core commands working today —
 these are gaps, judgment calls, and ideas for later.
 
-## High priority — affects continuing on another machine
+## Resolved (2026-09-21): documents/ is now tracked
 
-**`documents/applications/`, `company_research/`, and `reports/` are gitignored, so
-they will NOT be present after cloning this repo on a new machine.** That means, on
-a fresh clone:
+`documents/` (including `documents/applications/` and its per-application
+archives, `documents/cv/`, `documents/linkedin/`) is no longer gitignored - same
+reasoning as un-ignoring `job_search_tracker.csv` earlier: this is a private repo,
+not a public fork, so there's no leak risk in versioning it, and it fixes the
+real gap where `/track` and `/interview` couldn't find archived materials after a
+fresh clone. **Standing caveat, same as the tracker: never push this repo to a
+public remote or fork** - these files contain full posting text and (in
+`outcome.md`) personal notes on interview weak points.
 
-- `/track <company>` won't find the existing archive for JSP International or CARAT
-  (no `job_posting.md`, `outcome.md`) — it will treat them as if predating the
-  archive and fall back to re-fetching the posting or asking you to paste it.
-- `/interview <company>` will hit the same gap if an interview gets scheduled.
-- The dashboard (`reports/application-dashboard.html`) will need a fresh
-  `/track dashboard` run — harmless, it's fully regenerable from the tracker CSV,
-  but the *history* embedded in old `outcome.md` notes (interview stage checkboxes,
-  feedback) would be lost, not just the HTML file.
-- `company_research/*.json` cache misses just mean a fresh company lookup next
-  time `/apply` or `/interview` runs — cheap to regenerate, not a real loss.
-
-`job_search_tracker.csv` itself **is** tracked and will carry over fine — this only
-affects the richer per-application archive layered on top of it.
-
-**Decision needed:** the same reasoning that led to un-ignoring `job_search_tracker.csv`
-earlier (private repo, no longer a public fork) applies here too. Options:
-1. Un-ignore `documents/applications/**` and `company_research/*.json` so they sync
-   like the tracker does. Same privacy caveat: never push this repo to a public
-   remote if you do this, since these files contain full posting text and
-   (for `outcome.md`) your own notes on interview weak points.
-2. Leave them local-only and manually copy `documents/applications/` and
-   `company_research/` between machines when switching (e.g. via a synced folder,
-   USB, or a private cloud backup) — outside git entirely.
-3. Leave them as-is and accept that each machine builds its own local archive,
-   with the tracker CSV as the only thing that's guaranteed consistent everywhere.
+`company_research/*.json` and `reports/` remain gitignored (not part of this
+change) - both are cheaply regenerable (a fresh company lookup, a dashboard
+rebuilt from the tracker), so there's less reason to version them, but revisit if
+that changes.
 
 ## Medium priority — remaining kept-but-stale feature
 
