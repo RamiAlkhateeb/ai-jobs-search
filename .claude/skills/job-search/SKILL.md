@@ -93,6 +93,28 @@ can't be verified, rephrase it generically or drop it.
 6. **First person, active voice, warm but direct.** "I built" not "a system was
    developed." Demonstrate, don't state — a concrete example beats "team player."
 
+### Simple German style (for every `_de` draft)
+
+Every application drafts **both** an English and a German version of the CV and the
+cover letter — see "Drafting in two languages" below. The German versions follow
+their own house style, not a literal translation of the English rules above:
+
+- **Short sentences, ~20 words max.** Split anything longer rather than joining
+  with `, der/die/das/welche(r)...`.
+- **Avoid stacked subordinate clauses.** One relative clause per sentence, not
+  nested ones.
+- **Plain vocabulary over business-jargon compounds** where a simpler word exists
+  (`nutzen` over `einsetzen`, `verbessern` over `optimieren`) — but technical terms
+  stay as-is (`Microservices`, `CI/CD`, `Clean Architecture`); "simple" governs
+  grammar and sentence structure, not technical precision.
+- **Active voice, first person**, same principle as the English rules.
+- **No idioms, no wordplay.**
+
+This isn't a stylistic downgrade — it deliberately targets roughly his own B2
+German level, so he can proofread and personally stand behind every sentence
+before sending it, rather than a draft polished to a native fluency he doesn't
+(yet) have.
+
 ### Cover letter structure
 - **Opening (1 sentence + 1-2 sentences):** name the role, connect background to it,
   specific to this company — never a template opener.
@@ -102,10 +124,36 @@ can't be verified, rephrase it generically or drop it.
   which of *their* tasks he can solve and how. This is forward-looking, not a CV
   repeat — 1-2 brief past examples are enough backing.
 - **Closing:** brief, confident. "I look forward to hearing from you." No begging.
-- **Salutation:** named person if known; otherwise "Dear [Company] Hiring Team,".
-- **Length — hard limit:** ~250-300 words of body text (350 overflows). Count:
-  opening + bullet-intro + bullets + closing = the whole letter. Adding
-  company-specific content means trimming elsewhere, not growing the total.
+- **Salutation:** named person if known, in the language-appropriate form
+  (`Dear Ms. X,` / `Sehr geehrte Frau X,`); otherwise "Dear [Company] Hiring Team,"
+  in English, "Sehr geehrtes [Company] Team," in German.
+- **Length — hard limit:** ~250-300 words of body text (350 overflows), **per
+  language version** — the EN and DE letters are drafted and budgeted
+  independently, not as translations of each other. Count: opening + bullet-intro
+  + bullets + closing = the whole letter. Adding company-specific content means
+  trimming elsewhere, not growing the total.
+
+## Drafting in two languages
+
+Every application produces **four files**: an English CV, a Simple-German CV, an
+English cover letter, and a Simple-German cover letter — regardless of what
+language the posting itself is written in. This replaced the older rule where the
+CV stayed English-only and the cover letter matched the posting's language; now
+both languages are drafted every time so he can pick whichever pair fits the
+portal.
+
+- Draft each language **independently**, not as a translation of the other —
+  translating loses the natural phrasing and word-budget fit that drafting fresh
+  in each language gets you. Ground both against CLAUDE.md directly.
+- The German versions follow the "Simple German style" rules above, not a literal
+  rendering of the English sentences.
+- **Filenames:** `cv/<company>_<role>_en.docx`, `cv/<company>_<role>_de.docx`,
+  `cover_letters/<company>_<role>_en.docx`, `cover_letters/<company>_<role>_de.docx`.
+- **Scratchpad JSON:** `<scratch>/cv_en.json`, `<scratch>/cv_de.json`,
+  `<scratch>/letter_en.json`, `<scratch>/letter_de.json`.
+- **Tracker CSV:** the existing `cv_file`/`cover_letter_file` columns hold both
+  paths, joined with `; ` inside the quoted field, e.g.
+  `"cv/acme_role_en.docx; cv/acme_role_de.docx"` — no schema change.
 
 ## CV structure
 
@@ -162,11 +210,18 @@ LaTeX CV, which ran 655 prose words). Section budgets:
 | Education | 90-100 | 2-3 entries, 1 line detail each |
 | Languages / Awards / References | 50-60 | 1 line each |
 
-Check the word count on the drafted **plain-text content**, before it goes into the
-render JSON — write the section text to a scratch file and run `wc -w`, or count by
-eye for a short section. The 655-word calibration figure is itself prose-only, so
-this stays an apples-to-apples comparison once rendering is a separate step. Treat
-the ceiling as firm and the floor as a prompt to double-check, not a target to hit:
+Check the word count **after rendering**, from the actual output: `node
+tools/docx/render.js cv <scratch>/cv_en.json cv/<slug>_en.docx`, then `node
+tools/docx/verify.js cv/<slug>_en.docx` — its `Word count (ATS-extracted)` line is
+the budget check, in the same single command as the zip/tag-balance/ATS checks
+below. Over/under budget → edit the JSON and re-render; re-rendering is fast and
+free of tokens, so this loop is cheaper than the old parallel-scratch-`.txt` +
+`wc -w` approach it replaces. The word count from `verify.js` includes the name,
+contact line, and section headings (not just prose), so it will read a bit higher
+than the pure body-word budgets below — compare by eye against a previous clean
+render of similar length rather than expecting an exact match to the 655-word
+prose-only calibration figure. Treat the ceiling as firm and the floor as a prompt
+to double-check, not a target to hit:
 a posting for a narrower IC role genuinely supports less content than a Lead/
 Architect posting, and a CV that lands under budget because there's nothing more
 truthful and relevant to add is correct as is. Never add a bullet, a project, or a
@@ -200,9 +255,11 @@ posting's exact term where truthful) / **missing but he has it** (add to a bulle
 **missing, genuine gap** (leave visible, never stuff a keyword the profile doesn't
 support).
 
-**Section headings match the CV's language.** If a posting is in German and the CV
-language (see CLAUDE.md's `CV language:` line) is not English, translate headings
-too, not just the prose.
+**Section headings match each draft's language.** The `_de` CV gets German section
+headings (PROFIL, BERUFSERFAHRUNG, TECHNISCHE FÄHIGKEITEN, AUSBILDUNG), not just
+translated prose — CLAUDE.md's `CV language:` line no longer picks a single
+language per application, since both are always drafted now (see "Drafting in two
+languages" below).
 
 **Requirement coverage.** Every requirement the posting states gets addressed —
 matched, or honestly gapped, never silently omitted. A stated requirement he lacks
@@ -213,15 +270,25 @@ Engage nice-to-haves by name where the profile genuinely supports the adjacency.
 
 ## Rendering to Word (.docx)
 
-Once the CV and cover letter content is drafted, reviewed, and within budget as
-plain text, convert it to the JSON shape below and render with:
+Once the CV and cover letter content is drafted (both languages, see "Drafting in
+two languages" above), convert each of the 4 JSON files to a `.docx` and verify it
+immediately — render-then-verify, not draft-count-then-render:
 
 ```bash
-node tools/docx/render.js cv <scratch>/cv.json cv/<company>_<role>.docx
-node tools/docx/render.js letter <scratch>/letter.json cover_letters/<company>_<role>.docx
+node tools/docx/render.js cv <scratch>/cv_en.json cv/<company>_<role>_en.docx
+node tools/docx/verify.js cv/<company>_<role>_en.docx
+
+node tools/docx/render.js cv <scratch>/cv_de.json cv/<company>_<role>_de.docx
+node tools/docx/verify.js cv/<company>_<role>_de.docx
+
+node tools/docx/render.js letter <scratch>/letter_en.json cover_letters/<company>_<role>_en.docx
+node tools/docx/verify.js cover_letters/<company>_<role>_en.docx
+
+node tools/docx/render.js letter <scratch>/letter_de.json cover_letters/<company>_<role>_de.docx
+node tools/docx/verify.js cover_letters/<company>_<role>_de.docx
 ```
 
-Write the two JSON files to the session scratchpad, not the repo — they're an
+Write the four JSON files to the session scratchpad, not the repo — they're an
 intermediate build input, not a deliverable. `**bold**` markers inside any text
 field render as bold spans; everything else renders as plain text. Bullet lines
 are plain strings unless they carry a bold label (see `competencies`/`bullets`
@@ -241,6 +308,7 @@ dependency this introduces.
   "phone": "+49 15563730884",
   "email": "rami13alkhateeb@gmail.com",
   "links": [{"label": "LinkedIn"}, {"label": "GitHub"}],
+  "headings": {"profile": "PROFIL", "experience": "BERUFSERFAHRUNG", "skills": "TECHNISCHE FÄHIGKEITEN", "education": "AUSBILDUNG"},
   "profile": "profile statement paragraph",
   "competencies": [{"label": "Full-Stack Development", "text": "C#, .NET, Angular..."}],
   "experience": [
@@ -253,6 +321,8 @@ dependency this introduces.
   "references": "Available upon request."
 }
 ```
+
+`headings` is optional and defaults to the English labels shown in `render.js` (PROFILE, WORK EXPERIENCE, TECHNICAL SKILLS, EDUCATION, LANGUAGES, HONORS & AWARDS, REFERENCES) — set it explicitly on `cv_de.json` for German section headings; `cv_en.json` can omit it.
 
 ### Cover letter JSON schema
 
@@ -272,70 +342,49 @@ dependency this introduces.
 }
 ```
 
-### Verification
+### Verification (one command per file)
 
-Try to render and inspect visually first:
+`node tools/docx/verify.js <path.docx>` runs everything in a single pass: zip
+integrity, `<w:p>` open/close tag balance, an ATS-style text extraction (paragraph
+by paragraph, with `<w:tab/>`/`<w:br/>` converted to visible whitespace before tags
+are stripped, so it reflects what a naive extractor sees), and the word count. This
+replaced four-to-five separate hand-typed `unzip`/`grep`/inline-Node commands with
+one reusable script — run it on every file, every render, not just once when the
+renderer was written.
 
-```bash
-soffice --headless --convert-to pdf cv/<company>_<role>.docx   # if LibreOffice is installed
-pdftoppm -jpeg -r 100 <name>.pdf page && ls page-*.jpg          # then Read the images
-```
+If `soffice`/`pdftoppm` happen to be installed, a visual check
+(`soffice --headless --convert-to pdf`, then `pdftoppm` + `Read` the page images)
+is a nice extra, but `verify.js`'s structural + ATS check is the mandatory one
+regardless. State plainly in the final summary which method(s) were actually used
+— never imply a visual check happened when only `verify.js` ran.
 
-If `soffice`/`pdftoppm` aren't installed (they weren't on this machine as of the
-last check — verify rather than assuming), fall back to structural verification and
-say so explicitly rather than claiming a visual check that didn't happen:
-
-```bash
-unzip -l cv/<company>_<role>.docx                 # valid zip, expected internal files present
-unzip -p cv/<company>_<role>.docx word/document.xml | grep -c '<w:p[ >]'   # sanity count, compare to </w:p> count
-```
-
-Then extract plain text (strip XML tags from `word/document.xml`) and spot-check
-that key phrases and bold labels are present and no content was dropped. Report the
-verification method actually used in the final summary - never imply a visual check
-happened when only the structural fallback was available.
-
-### ATS text-extraction check (mandatory, every render)
-
-A `.docx` that looks correct in Word can still extract as garbage to an ATS parser
-that does a naive "strip tags, read `<w:t>` runs" pass — this is a confirmed,
-real failure mode, not a theoretical one: an earlier version of this renderer used
-`PositionalTab` to right-align each job's date, which renders correctly in Word but
-leaves **no separator at all** in the extracted text, concatenating the org name
-directly onto the date (`"HILTES04/2026 – Present"`). `PositionalTab` was replaced
-with a literal tab-character `TextRun`, which extracts as whitespace *and* still
-honors the tab stop for right-alignment. Any future layout change that introduces a
-new adjacency between two text runs (a label next to a value, a right-aligned field)
-needs the same scrutiny — a `PositionalTab`, an image, or a text box can look right
-and extract wrong.
-
-Run this after every render, on the actual output file, not just once when the
-renderer was written:
-
-```bash
-unzip -p cv/<company>_<role>.docx word/document.xml | node -e "
-const s = require('fs').readFileSync(0,'utf8');
-const paras = s.split(/<\/w:p>/).map(p => p.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim()).filter(Boolean);
-paras.forEach((p,i) => console.log(i, JSON.stringify(p)));
-"
-```
-
-Check the printed output for:
+**What to check in `verify.js`'s output:**
 - **No two distinct fields run together with zero separator** — every job-header
   line should read `Title  |  Org, Location<whitespace>Dates`, never
-  `OrgDates` glued together.
+  `OrgDates` glued together. This is a confirmed, real failure mode (not
+  theoretical): `render.js`'s date field used to rely on a `PositionalTab`, then
+  on a literal `"\t"` `TextRun`, and **both** silently concatenated the org name
+  directly onto the date in a naive extraction (`"HILTES04/2026 - Present"`,
+  then later `"GermanyApr 2026-Present"`) — a `docx`-library implementation
+  detail converts an embedded `\t` into a `<w:tab/>` element rather than a
+  literal byte, and a naive tag-stripper deletes that element same as any other
+  tag. The actual fix: two literal space characters as their own `TextRun`
+  immediately before the tab, so the separator is guaranteed plain `<w:t>`
+  content and doesn't depend on how any tab/break element gets interpreted.
+  **The lesson generalizes:** any field adjacency that relies on a structural
+  element (tab stop, `PositionalTab`, an image, a text box) rather than literal
+  text content needs this same scrutiny — verify the actual rendered XML, don't
+  trust a code comment's claim about how a library serializes something.
 - **Email and phone appear as literal text**, not only inside a link target.
 - **Reading order matches the visual order** top to bottom — trivially true for
   this renderer's single-column paragraph layout, but re-check if the layout ever
   grows a table or multi-column section.
 - **No `(cid:NNN)` markers or `<0xFFFD>` replacement characters** — unlikely with
-  `docx`'s native Unicode text runs (unlike a font-mapped PDF), but confirm rather
-  than assume.
+  `docx`'s native Unicode text runs, but confirm rather than assume.
 
-Report this check's result explicitly in the final summary, the same way the
-render-verification method is reported — "ATS text-extraction check: no separator
-issues, contact info present as text, reading order correct" or name the specific
-problem found and fixed.
+Report the result explicitly in the final summary — "ATS check via `verify.js`: no
+separator issues, contact info present as text, reading order correct" or name the
+specific problem found and fixed.
 
 ## Application-form fields (the optional third artifact)
 
@@ -372,9 +421,16 @@ question asked.
 - [ ] Profile statement / opening tailored to this specific role, not generic
 - [ ] Every stated requirement addressed — matched or honestly gapped
 - [ ] No em-dashes, no clichés, every claim backed by a specific example
-- [ ] CV within word budget (checked on the plain-text draft); cover letter 250-300 words
+- [ ] English drafts follow the English writing-style rules; German drafts follow
+      the Simple German style rules — not literal translations of each other
+- [ ] All 4 files within word budget (checked via `verify.js` on the rendered
+      output, not a pre-render scratch count); cover letters 250-300 words each
 - [ ] In-progress qualifications say so explicitly, consistently across sections
 - [ ] Dates are real ranges, not bare years
 - [ ] Claude Code named explicitly wherever agentic coding / AI tooling comes up
-- [ ] Cover letter addressed correctly (named person, or "Dear [Company] Hiring Team,")
-- [ ] Both `.docx` files rendered via `tools/docx/render.js` and verified (visually if `soffice`/`pdftoppm` are available, structurally with the stated method otherwise - never claim a check that didn't happen)
+- [ ] Cover letters addressed correctly in each language (named person in the
+      language-appropriate form, or "Dear [Company] Hiring Team," / "Sehr geehrtes
+      [Company] Team,")
+- [ ] All 4 `.docx` files rendered via `tools/docx/render.js` and checked with
+      `tools/docx/verify.js` (visual check via `soffice`/`pdftoppm` too if
+      available — never claim a visual check that didn't happen)

@@ -28,7 +28,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
   | Arabic | Native or Bilingual |
   | English | Full Professional |
   | German | B2 (actively improving; not yet C1) |
-- **CV language:** English
+- **CV/cover letter languages:** always draft both English and Simple German (see `.claude/skills/job-search/SKILL.md`'s "Drafting in two languages") — not a single fixed CV language anymore
 
 - **Status:** Employed (Software Engineer at HILTES Software GmbH)
 - **LinkedIn headline:** "Senior Software Engineer | .NET · Azure · Microservices | AI-Assisted Engineering"

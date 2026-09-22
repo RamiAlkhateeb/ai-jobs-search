@@ -58,6 +58,11 @@ const numberingConfig = {
 const pageProps = { page: { margin: { top: 700, bottom: 700, left: 850, right: 850 } } };
 
 function buildCV(d) {
+  const h = {
+    profile: "PROFILE", experience: "WORK EXPERIENCE",
+    skills: "TECHNICAL SKILLS", education: "EDUCATION",
+    ...(d.headings || {}),
+  };
   const contactBits = [d.phone, d.email, d.location, ...(d.links || []).map((l) => l.label)]
     .filter(Boolean).join("  |  ");
 
@@ -76,11 +81,11 @@ function buildCV(d) {
     children: [new TextRun({ text: contactBits, size: 20, color: GREY })],
   }));
 
-  children.push(sectionHeading("PROFILE"), para(d.profile));
+  children.push(sectionHeading(h.profile), para(d.profile));
 
   // Experience before skills - matches documents/cv/SoftwareEngineer - Rami.docx,
   // the adopted reference for section order and heading names.
-  children.push(sectionHeading("WORK EXPERIENCE"));
+  children.push(sectionHeading(h.experience));
   for (const job of d.experience || []) {
     const orgLoc = [job.org, job.location].filter(Boolean).join(", ");
     children.push(new Paragraph({
@@ -88,14 +93,19 @@ function buildCV(d) {
       tabStops: [{ type: "right", position: 9500 }],
       children: [
         new TextRun({ text: job.title, bold: true, size: 22 }),
-        new TextRun({ text: `  |  ${orgLoc}`, size: 22, color: GREY }),
-        // A literal tab character, not PositionalTab: PositionalTab renders the
-        // visual right-alignment correctly in Word, but a naive ATS text
-        // extraction (strip XML tags, keep <w:t> text) drops it entirely,
-        // concatenating the org/location directly onto the date with no
-        // separator at all (confirmed: "HILTES04/2026 - Present"). A real tab
-        // character survives extraction as whitespace and still honors the
-        // right tab stop above.
+        // Two literal spaces are the actual separator for text-extraction
+        // purposes; the tab immediately after is only for Word's visual
+        // right-alignment. PositionalTab renders correctly in Word but drops
+        // out of a naive ATS extraction entirely, concatenating org/location
+        // directly onto the date with zero separator (confirmed:
+        // "HILTES04/2026 - Present"). A literal "\t" TextRun does NOT fix
+        // this either - the docx library silently converts an embedded \t
+        // into a <w:tab/> element, which a naive tag-stripping extractor
+        // deletes exactly like PositionalTab (confirmed again the same way:
+        // "GermanyApr 2026-Present"). The two literal spaces below are plain
+        // text inside <w:t> and survive any tag-stripping, so the separator
+        // no longer depends on the tab element being interpreted at all.
+        new TextRun({ text: `  |  ${orgLoc}  `, size: 22, color: GREY }),
         new TextRun({ text: "\t", size: 20, color: GREY }),
         new TextRun({ text: job.dates, italics: true, size: 20, color: GREY }),
       ],
@@ -103,23 +113,23 @@ function buildCV(d) {
     for (const b of job.bullets || []) children.push(bullet(b));
   }
 
-  children.push(sectionHeading("TECHNICAL SKILLS"));
+  children.push(sectionHeading(h.skills));
   for (const c of d.competencies || []) {
     children.push(bullet(typeof c === "string" ? c : `**${c.label}**: ${c.text}`));
   }
 
-  children.push(sectionHeading("EDUCATION"));
+  children.push(sectionHeading(h.education));
   for (const e of d.education || []) {
     const line = [e.degree, e.org, e.dates ? `(${e.dates})` : null].filter(Boolean).join(" — ");
     children.push(bullet(e.detail ? `${line}. ${e.detail}` : line));
   }
 
-  if (d.languages) children.push(sectionHeading("LANGUAGES"), para(d.languages));
+  if (d.languages) children.push(sectionHeading(d.headings?.languages || "LANGUAGES"), para(d.languages));
   if (d.awards && d.awards.length) {
-    children.push(sectionHeading("HONORS & AWARDS"));
+    children.push(sectionHeading(d.headings?.awards || "HONORS & AWARDS"));
     for (const a of d.awards) children.push(bullet(a));
   }
-  if (d.references) children.push(sectionHeading("REFERENCES"), para(d.references));
+  if (d.references) children.push(sectionHeading(d.headings?.references || "REFERENCES"), para(d.references));
 
   return new Document({ numbering: numberingConfig, sections: [{ properties: pageProps, children }] });
 }

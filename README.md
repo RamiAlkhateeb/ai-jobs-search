@@ -52,9 +52,9 @@ Searches via `WebSearch`/`WebFetch` using the queries in `.claude/skills/job-sea
 /apply                # then paste the posting text directly
 ```
 
-Runs the full fit evaluation, asks for a go/no-go, then drafts the content, has a second Claude agent review it against `CLAUDE.md` and the posting, and renders the final `cv/<company>_<role>.docx` and `cover_letters/<company>_<role>.docx` directly. Updates the tracker row to `drafted` and archives the posting text under `documents/applications/<company>_<role>/job_posting.md`.
+Runs the full fit evaluation (including a company reputation check against Glassdoor/Kununu/Indeed), asks for a go/no-go, then drafts and self-audits the content against `CLAUDE.md` and the posting, and renders **four** files directly: an English and a Simple-German CV (`cv/<company>_<role>_en.docx` / `_de.docx`) plus an English and Simple-German cover letter (`cover_letters/<company>_<role>_en.docx` / `_de.docx`) — every application gets both languages, regardless of what language the posting itself is in. Updates the tracker row to `drafted` (both file paths per column, joined with `; `) and archives the posting text under `documents/applications/<company>_<role>/job_posting.md`.
 
-**After drafting:** open the two `.docx` files, do a final read-through, then submit as-is. No manual Word template or paste step needed.
+**After drafting:** open whichever language pair fits the portal, do a final read-through, then submit as-is. No manual Word template or paste step needed.
 
 ### `/track` — record what happened and see the dashboard
 
@@ -105,6 +105,7 @@ DELETED_FEATURES.md                What existed in the original framework and wa
 NEXT_STEPS.md                      Open items, known gaps, ideas for later
 package.json                       Declares the docx dependency (npm install once per machine)
 tools/docx/render.js               Renders CV/cover-letter JSON into finished .docx files
+tools/docx/verify.js               Zip integrity + ATS text-extraction + word count, one file at a time
 .claude/commands/
   find.md                          Search + score + shortlist
   apply.md                         Evaluate + draft + render + record
