@@ -28,7 +28,12 @@ posting text rather than drafting anyway. Otherwise score the five dimensions, a
 weights and bands, and do a quick WebSearch salary check if useful (skip silently if
 nothing turns up).
 
-Present the evaluation (dimensions, score, verdict, key strengths, gaps) and ask:
+Also run the **company reputation check** from `scoring.md` (Glassdoor/Kununu/Indeed/
+Google ratings) — this one is not silently skippable like the salary check; report a
+rating or explicitly say none was found.
+
+Present the evaluation (dimensions, score, verdict, company rating alongside the fit
+score, key strengths, gaps) and ask:
 **"Should I proceed with drafting the CV and cover letter?"** Stop here on no.
 
 ## Step 2: Draft (as JSON, in the scratchpad)
